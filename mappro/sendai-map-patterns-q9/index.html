@@ -39,6 +39,40 @@ ol.flow{margin:4px 0;padding-left:1.4em;font-size:14px}
 ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 .fr{box-sizing:content-box;max-width:100%;overflow:hidden;border:3px solid #6941C6;border-radius:8px;background:#eee}
 .fr.map{border-color:#0E7490}
+.mock{background:#C2410C;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px 8px 0 0;box-sizing:border-box;max-width:100%}
+.mock+.fr{border-radius:0 0 8px 8px}
+.site{overflow-y:auto;overscroll-behavior:auto;transform-origin:0 0;background:#fff;color:#333;font:16px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif}
+.site .hd{position:sticky;top:0;z-index:2;background:#fff}
+.site .bar{background:#218FAD;color:#fff;font-size:15px;line-height:30px;display:flex;justify-content:flex-end}
+.site .bar span{padding:0 16px;border-left:1px solid #fff}
+.site .top{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 0}
+.site .top img{width:172px;display:block}
+.site .sw{display:flex;gap:10px;font-size:14px;line-height:34px}
+.site .sw span{border:1px solid #aaa;border-radius:99px;padding:0 26px}
+.site .sw .on{background:#218FAD;border-color:#218FAD;color:#fff}
+.site .nav{display:flex;justify-content:center;gap:56px;font-size:18px;font-weight:500;padding:14px 0 16px}
+.site .burger{display:none;width:30px;height:20px;border-top:2px solid #218FAD;border-bottom:2px solid #218FAD;position:relative}
+.site .burger::after{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px solid #218FAD}
+.site .in{padding:0 32px}
+.site .nm{font-size:30px;line-height:1.4;font-weight:700;margin:28px 0 16px}
+.site .mt{font-size:24px;line-height:1.4;font-weight:700;margin:36px 0 10px}
+.site .mapbox{border:1px solid #D0D5DD;border-radius:8px;overflow:hidden;background:#eee}
+.site .inf{background:#EEE;margin:56px 0 40px;padding:24px 80px 40px}
+.site .inf h4{font-size:24px;font-weight:500;text-align:center;margin:0 -80px 48px;padding-bottom:8px;border-bottom:2px solid;border-image:linear-gradient(90deg,#3BAE6A,#2C74B3) 1}
+.site .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.site dl{display:grid;grid-template-columns:84px 1fr;gap:4px 0;margin:0;font-size:14px;line-height:1.5}
+.site dt{background:#CCC;padding:9px 13px}.site dd{background:#fff;margin:0;padding:9px 13px}
+.site .ph{width:100%;display:block}
+.site div.ph{aspect-ratio:4/3;background:#DDD;color:#667085;font-size:14px;display:flex;align-items:center;justify-content:center}
+.site .ft{background:#218FAD;height:48px}
+.site.sp{font-size:14px}
+.site.sp .bar,.site.sp .sw,.site.sp .nav{display:none}.site.sp .burger{display:block}
+.site.sp .top{padding:10px 15px}.site.sp .top img{width:153px}
+.site.sp .in{padding:0 16px}
+.site.sp .nm{font-size:22px;margin-top:18px}.site.sp .mt{font-size:18px}
+.site.sp .inf{padding:16px 10px 24px;margin:40px 0 24px}.site.sp .inf h4{font-size:18px;margin:0 -10px 28px}
+.site.sp .cols{grid-template-columns:1fr;gap:18px}.site.sp dl{font-size:12px}
+[hidden]{display:none!important}
 .fr iframe{border:0;display:block;transform-origin:0 0}
 @media(max-width:767px){.ctl{grid-template-columns:1fr 1fr}.ctl>div:first-child{grid-column:1/-1}}
 .shot{display:block;width:100%;max-width:260px;height:auto;border:4px solid #0E7490;border-radius:10px}
@@ -88,9 +122,29 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <section class="emb" id="b">
 <div class="chips"><span class="c embc">▣ 埋め込み型</span><span class="c std">標準実装</span></div>
 <h2>B　店舗ページ内に埋め込む（iframe）</h2>
-<p class="note">紫の枠の中が埋め込みエリアです。この枠の中で実際に操作できます。</p>
-<div class="fr" id="bFr"><iframe id="bMap" title="仙台国際空港 フロアマップ" allow="geolocation"></iframe></div>
+<p class="note">埋め込み先の店舗ページを再現した枠です。枠の中を下へスクロールすると、「フロアマップ」の所に本番の地図が埋め込まれていて、実際に操作できます。</p>
+<div class="mock" id="bMock">再現モック（WWS作成）。仙台空港の公式サイトではありません</div>
+<div class="fr" id="bFr"><div class="site" id="site" tabindex="0" aria-label="店舗ページの再現">
+<div class="hd">
+<div class="bar"><span>よくあるご質問</span><span>お問い合わせ</span></div>
+<div class="top"><img src="site-logo.png" alt="仙台空港 SENDAI AIRPORT"><div class="sw"><span>日本語</span><span class="on">空港ご利用の方</span><span>企業サイト</span></div><div class="burger"></div></div>
+<div class="nav"><span>飛行機にのる</span><span>空港で過ごす</span><span>サービス・施設</span><span>交通アクセス</span><span>フロアマップ</span></div>
+</div>
+<div class="in">
+<div class="nm shopname"></div>
+<div data-only="8">陣中の牛タンは塩麹につけ込み、162時間低温熟成することで、素材本来の旨味を引き出しています。<br>当店では遠赤外線効果の高い溶岩を使い、牛タンの外側をカリッと焼き上げると同時に旨みを中に閉じ込めて、ふっくら一枚一枚丁寧に焼き上げてご提供しております。</div>
+<div data-only="other" class="note">（実際のページでは、ここに店舗の紹介文が入ります）</div>
+<div class="mt">フロアマップ</div>
+<div class="mapbox"><iframe id="bMap" title="仙台国際空港 フロアマップ" allow="geolocation"></iframe></div>
+<div class="inf"><h4>店舗情報</h4><div class="cols">
+<dl><dt>店舗名</dt><dd class="shopname"></dd><dt>営業時間</dt><dd data-f="10:30～20:00（L.O. 19:30）"></dd><dt>運営企業</dt><dd data-f="（株）陣中"></dd><dt>電話</dt><dd data-f="022-383-3429"></dd><dt>FAX</dt><dd data-f="022-748-7729"></dd><dt>URL</dt><dd data-f="http://jinchu.jp"></dd><dt>MAP</dt><dd>フロアマップ</dd></dl>
+<img class="ph" data-only="8" src="site-shop.jpg" alt="牛タンレストラン 陣中の店舗写真"><div class="ph" data-only="other">店舗写真</div>
+</div></div>
+</div>
+<div class="ft"></div>
+</div></div>
 <p class="note" id="bSize"></p>
+<p class="note">店舗情報まで再現しているのは「牛タンレストラン 陣中」だけです。ほかの店舗は、店舗名と地図だけが変わります。言語の切替は地図だけに効きます（ページは日本語のみ）。メニューなどのリンクは動きません。</p>
 <h3>画面の流れ</h3>
 <ol class="flow">
 <li>店舗ページを開くと、ページ内の枠にマップが出る（対象店舗の詳細を表示）<br><span class="ng">✕ スマホは詳細が枠全体を覆い、地図が見えない</span></li>
@@ -144,18 +198,24 @@ size.value=innerWidth<768?'sp':'pc';
 const LANGS=[['日本語',''],['English','en'],['简体中文','zh-CN'],['繁體中文','zh-TW'],['한국어','ko']];
 const u=(id,l)=>BASE+(l||'')+'?s='+id;
 // 表示サイズごとの枠の大きさ（px）。画面に入らないときは縮小して見せる
-const SIZES={pc:{a:[1280,720],b:[960,600]},sp:{a:[375,667],b:[343,480]}};
-const FR=[['a',$('aFr'),$('aMap'),$('aSize')],['b',$('bFr'),$('bMap'),$('bSize')]];
+const SIZES={pc:{a:[1280,720],b:[1200,760],m:[1134,600]},sp:{a:[375,667],b:[375,667],m:[341,480]}};
+// 枠・縮小する中身・地図・説明
+const FR=[['a',$('aFr'),$('aMap'),$('aMap'),$('aSize')],['b',$('bFr'),$('site'),$('bMap'),$('bSize')]];
 function fit(){
-  FR.forEach(([k,box,f,cap])=>{
+  $('site').classList.toggle('sp',size.value==='sp');
+  FR.forEach(([k,box,f,,cap])=>{
     const [w,h]=SIZES[size.value][k],z=Math.min(1,(box.parentElement.clientWidth-38)/w);
     f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+z+')';
     box.style.width=w*z+'px';box.style.height=h*z+'px';
-    cap.textContent='枠の大きさ '+w+'×'+h+'px'+(z<1?'（'+Math.round(z*100)+'%に縮小して表示）':'');
+    cap.textContent=(k==='b'?'ページの画面 ':'枠の大きさ ')+w+'×'+h+'px'+(z<1?'（'+Math.round(z*100)+'%に縮小して表示）':'');
   });
+  const [mw,mh]=SIZES[size.value].m,m=$('bMap');
+  m.style.width=mw+'px';m.style.height=mh+'px';
+  $('bSize').textContent+='／地図の枠 '+mw+'×'+mh+'px';
+  $('bMock').style.width=$('bFr').offsetWidth+'px';
 }
-const nudge=f=>{const w=SIZES[size.value][f.id==='aMap'?'a':'b'][0];f.style.width=(w-2)+'px';setTimeout(fit,80)};
-FR.forEach(([,,f])=>f.addEventListener('load',()=>[800,2500,6000].forEach(t=>setTimeout(()=>nudge(f),t))));
+const nudge=f=>{const w=SIZES[size.value][f.id==='aMap'?'a':'m'][0];f.style.width=(w-2)+'px';setTimeout(fit,80)};
+FR.forEach(([,,,f])=>f.addEventListener('load',()=>[800,2500,6000].forEach(t=>setTimeout(()=>nudge(f),t))));
 function updSize(){
   const v=size.value;
   document.querySelectorAll('.shot').forEach(i=>{i.src=v+'-'+i.dataset.c+'.jpg';i.classList.toggle('pc',v==='pc')});
@@ -164,11 +224,14 @@ function updSize(){
 }
 function upd(){
   const id=sel.value,l=lang.value,url=u(id,l),name=sel.options[sel.selectedIndex].text;
+  document.querySelectorAll('.shopname').forEach(e=>e.textContent=name);
+  document.querySelectorAll('[data-only]').forEach(e=>e.hidden=(e.dataset.only==='8')!==(id==='8'));
+  document.querySelectorAll('#site dd[data-f]').forEach(e=>e.textContent=id==='8'?e.dataset.f:'（実際のページの内容）');
   $('aBtn').href=url; $('aUrl').textContent=url;
   $('aCode').textContent='<a href="'+url+'" target="_blank" rel="noopener">フロアマップ（'+name+'）</a>';
   $('aLang').textContent=LANGS.map(([n,c])=>n+'\n'+u(id,c)).join('\n');
   $('bCode').textContent='<iframe src="'+url+'"\n  title="仙台国際空港 フロアマップ" width="100%" height="600"\n  style="border:0" allow="geolocation" loading="lazy"></iframe>';
-  FR.forEach(([,,f])=>f.src=url+'&_r='+Date.now());
+  FR.forEach(([,,,f])=>f.src=url+'&_r='+Date.now());
   $('c1Url').textContent=url+'&view=map&solo=1';
   $('c1Std').href=url;
   $('info').textContent='画面の幅 '+innerWidth+'px／スポットID '+id;
