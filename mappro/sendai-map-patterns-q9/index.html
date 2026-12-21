@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MapPenguin 表示パターン確認（リンク・埋め込み・カスタマイズ）</title>
+<script>
+  window.PW_GATE_CONFIG = { hash: "39e2abe37432765fdce7f21a356c245b68874ab40e5c1170a75016be5ee95721", label: "MapPenguin 表示パターン確認" };
+</script>
+<script src="/dx/assets/password-gate.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:#1d2939;background:#F8FAFC}
+header{background:#1d2939;color:#fff;padding:14px 16px}
+header h1{font-size:18px;margin:0}
+header p{font-size:12px;margin:4px 0 0;opacity:.85}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.ctl{display:grid;grid-template-columns:2fr 1fr;gap:10px;background:#fff;border:1px solid #E4E7EC;border-radius:10px;padding:12px;position:sticky;top:0;z-index:5}
+label{font-size:12px;font-weight:700;display:block;margin-bottom:2px;color:#475467}
+select{width:100%;font-size:16px;padding:8px;border:1px solid #D0D5DD;border-radius:8px;background:#fff}
+table.ov{width:100%;border-collapse:collapse;font-size:13px;background:#fff;margin:14px 0}
+.ov th,.ov td{border:1px solid #E4E7EC;padding:6px 8px;text-align:left;vertical-align:top}
+.ov th{background:#F2F4F7}
+.ov a{color:#1D4ED8}
+section{background:#fff;border:1px solid #E4E7EC;border-radius:12px;padding:16px;margin:18px 0}
+section.std{border-top:6px solid #1F3A5F}
+section.emb{border-top:6px solid #6941C6}
+section.cus{border-top:6px solid #C2410C}
+h2{font-size:19px;margin:6px 0 8px}
+h3{font-size:14px;margin:14px 0 4px;color:#344054}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.c{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap;color:#fff}
+.c.link{background:#1F3A5F}.c.embc{background:#6941C6}.c.std{background:#067647}.c.cus{background:#C2410C}.c.no{background:#98A2B3}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#007bbb;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:11px 22px;box-shadow:0 2px 6px rgba(0,0,0,.15);margin:4px 0}
+.btn.gray{background:#667085}
+pre{background:#0F172A;color:#E2E8F0;font-size:12px;line-height:1.5;border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin:4px 0}
+.copy{font-size:12px;border:1px solid #D0D5DD;background:#fff;border-radius:6px;padding:3px 10px;cursor:pointer}
+ol.flow{margin:4px 0;padding-left:1.4em;font-size:14px}
+.ok{color:#067647;font-weight:700}.ng{color:#B42318;font-weight:700}
+ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
+iframe{width:100%;height:600px;border:3px solid #6941C6;border-radius:8px;display:block;background:#eee}
+@media(max-width:767px){iframe{height:480px}.ctl{grid-template-columns:1fr 1fr}}
+.shot{display:block;width:100%;max-width:260px;border:4px solid #0E7490;border-radius:10px}
+.note{font-size:12px;color:#667085}
+.warn{font-size:13px;background:#FEF3F2;border:1px solid #FDA29B;color:#B42318;border-radius:8px;padding:8px 10px}
+</style></head><body>
+<header><h1>MapPenguin 表示パターン確認</h1><p>WWS社内・シルフィード様確認用。公式サイトのページではありません。地図は本番のデジタルマップです（標準のパターンは実際に動きます）。</p></header>
+<main>
+<div class="ctl">
+<div><label for="shop">店舗を選ぶ</label><select id="shop"><option value="7">デイリーヤマザキ</option><option value="8" selected>牛タンレストラン 陣中</option><option value="9">みちのくラウンジ by PRONTO</option><option value="12">だし廊－GoLD－</option><option value="13">SKY SHOP BOOMERANG</option><option value="14">ANA FESTA</option><option value="15">牡蠣と海鮮丼 ふぃっしゃーまん亭</option><option value="16">フラットホワイトコーヒーファクトリー 仙台空港店</option><option value="17">喜久水庵 仙台空港店</option><option value="18">ずんだ茶寮</option><option value="19">M.M.C ORGANIC CAFE 国際線店</option><option value="20">総合売店 萩</option><option value="21">地酒や 華の蔵 空港店</option><option value="22">NISHIKIYA KITCHEN</option><option value="23">ヨネキ十字堂</option><option value="24">えふと 仙台空港</option><option value="25">陣中 仙台空港店</option><option value="26">デューティーフリーショップ 免税売店 VEGA</option><option value="27">Airport Restaurant TREGION GALLEY</option><option value="28">M.M.C ORGANIC CAFÉ</option><option value="29">寿松庵 空港店</option><option value="30">そば処 丸松</option><option value="47">ATM</option><option value="50">展望デッキ「スマイルテラス」</option></select></div>
+<div><label for="lang">マップの言語</label><select id="lang"><option value="">日本語</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ko">한국어</option></select></div>
+</div>
+
+<table class="ov">
+<tr><th>パターン</th><th>開き方</th><th>実装</th></tr>
+<tr><td><a href="#a">A 全画面で開く</a></td><td><span class="c link">↗ リンク型</span> 別タブ</td><td><span class="c std">標準実装</span></td></tr>
+<tr><td><a href="#b">B ページ内に埋め込む</a></td><td><span class="c embc">▣ 埋め込み型</span> iframe</td><td><span class="c std">標準実装</span></td></tr>
+<tr><td><a href="#c1">C1 地図を先に見せる・強調を続ける</a></td><td><span class="c link">↗ リンク型</span>（埋め込みにも使える）</td><td><span class="c cus">カスタマイズ実装</span></td></tr>
+<tr><td><a href="#c2">C2 設備（トイレなど）を直接表示</a></td><td><span class="c link">↗ リンク型</span>（埋め込みにも使える）</td><td><span class="c cus">カスタマイズ実装</span></td></tr>
+</table>
+
+<section class="std" id="a">
+<div class="chips"><span class="c link">↗ リンク型</span><span class="c std">標準実装</span></div>
+<h2>A　全画面で開く（別タブ）</h2>
+<a id="aBtn" class="btn" href="#" target="_blank" rel="noopener">フロアマップで場所を見る ↗</a>
+<h3>画面の流れ</h3>
+<ol class="flow">
+<li>公式サイトの店舗ページの MAP欄のリンクを押す</li>
+<li>別タブで、マップが全画面で開く（対象店舗の階に切り替わり、詳細を表示）<br><span class="ng">✕ スマホは詳細が画面全体を覆い、地図が見えない</span></li>
+<li>詳細の右上の <b>×</b> を押すと、地図が見える<br><span class="ng">✕ 閉じると強調が消え、全ピンの表示に戻る</span></li>
+<li>ブラウザのタブを閉じると、元の店舗ページに戻る</li>
+</ol>
+<h3>リンクURL</h3>
+<pre id="aUrl"></pre>
+<h3>サイトに入れるコード（例） <button class="copy" data-t="aCode">コピー</button></h3>
+<pre id="aCode"></pre>
+<h3>言語ごとのリンクURL（多言語サイト用）</h3>
+<pre id="aLang"></pre>
+<p class="note">言語は URL の parcels/1/ の後に en・zh-CN・zh-TW・ko を付けます。日本語は付けません。</p>
+</section>
+
+<section class="emb" id="b">
+<div class="chips"><span class="c embc">▣ 埋め込み型</span><span class="c std">標準実装</span></div>
+<h2>B　店舗ページ内に埋め込む（iframe）</h2>
+<p class="note">紫の枠の中が埋め込みエリアです。この枠の中で実際に操作できます。</p>
+<iframe id="bMap" title="仙台国際空港 フロアマップ" allow="geolocation"></iframe>
+<h3>画面の流れ</h3>
+<ol class="flow">
+<li>店舗ページを開くと、ページ内の枠にマップが出る（対象店舗の詳細を表示）<br><span class="ng">✕ スマホは詳細が枠全体を覆い、地図が見えない</span></li>
+<li>枠の中の詳細の <b>×</b> を押すと、枠の中に地図が出る<br><span class="ng">✕ マップのメニュー・カテゴリー・ボタンが狭い枠に重なる／強調が消える</span></li>
+<li>ページは移動しないので、そのまま下へスクロールして店舗情報を見られる</li>
+</ol>
+<h3>埋め込みコード（例） <button class="copy" data-t="bCode">コピー</button></h3>
+<pre id="bCode"></pre>
+<p class="note">高さはPC 600px、スマホ 480px を想定。サイト側のCSSで切り替えます。</p>
+</section>
+
+<section class="cus" id="c1">
+<div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">本番では未実装</span></div>
+<h2>C1　地図を先に見せ、対象店舗の強調を続ける</h2>
+<img class="shot" src="sp-c1.jpg" alt="カスタマイズ後の画面案（スマホ）。地図に陣中の位置が丸で強調され、下に店名と詳細を見るボタンの小さなカードがある">
+<p class="note">画面案（本番マップ上で、画面だけを一時的に変えて撮影）</p>
+<h3>画面の流れ（カスタマイズ後）</h3>
+<ol class="flow">
+<li>リンクを押すと、別タブで <b>地図が先に</b> 開き、対象店舗を丸で強調。下に小さなカード</li>
+<li>カードの「詳細を見る」を押すと、詳細を表示</li>
+<li>詳細の <b>×</b> を押すと、<span class="ok">✓ 強調したままの地図に戻る</span></li>
+</ol>
+<h3>リンクURL（案）</h3>
+<pre id="c1Url"></pre>
+<p class="warn">パラメータ名（view=map・solo=1）は仮です。本番では未実装のため、今このURLを開いても標準（A）と同じ動きになります。</p>
+<a id="c1Std" class="btn gray" href="#" target="_blank" rel="noopener">比較用：今の標準の動きで開く ↗</a>
+<p class="note">同じURLを iframe の src に入れれば、埋め込み（B）でも使えます。</p>
+</section>
+
+<section class="cus" id="c2">
+<div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">本番では未実装</span></div>
+<h2>C2　設備（トイレ・エレベーターなど）を直接表示</h2>
+<img class="shot" src="sp-c2.jpg" alt="カスタマイズ後の画面案（スマホ）。2Fのトイレの位置が丸で強調され、下にトイレのカードがある">
+<p class="note">画面案（本番マップ上で、画面だけを一時的に変えて撮影）。例：トイレ（スポットID 59）</p>
+<h3>今の標準の動き</h3>
+<p class="ng">✕ 設備のカテゴリーは ?s= で開けず、マップの初期表示のままになります。</p>
+<a class="btn gray" href="https://sendai-airport.smartmap-pro.com/maps/574bp3oN/parcels/1/?s=59" target="_blank" rel="noopener">比較用：今の標準で ?s=59 を開く ↗</a>
+<h3>リンクURL（カスタマイズ後）</h3>
+<pre>https://sendai-airport.smartmap-pro.com/maps/574bp3oN/parcels/1/?s=59</pre>
+<p class="note">URLは標準と同じ形のまま、マップ側を改修して設備でも開けるようにします。サービスページの階ごとの「MAP」ボタンのリンク先に使います。</p>
+</section>
+
+<p class="note" id="info"></p>
+</main>
+<script>
+{
+const BASE='https://sendai-airport.smartmap-pro.com/maps/574bp3oN/parcels/1/';
+const $=id=>document.getElementById(id);
+const sel=$('shop'),lang=$('lang'),f=$('bMap');
+const LANGS=[['日本語',''],['English','en'],['简体中文','zh-CN'],['繁體中文','zh-TW'],['한국어','ko']];
+const u=(id,l)=>BASE+(l||'')+'?s='+id;
+const nudge=()=>{f.style.width='calc(100% - 2px)';setTimeout(()=>{f.style.width='100%'},80)};
+f.addEventListener('load',()=>[800,2500,6000].forEach(t=>setTimeout(nudge,t)));
+function upd(){
+  const id=sel.value,l=lang.value,url=u(id,l),name=sel.options[sel.selectedIndex].text;
+  $('aBtn').href=url; $('aUrl').textContent=url;
+  $('aCode').textContent='<a href="'+url+'" target="_blank" rel="noopener">フロアマップ（'+name+'）</a>';
+  $('aLang').textContent=LANGS.map(([n,c])=>n+'\n'+u(id,c)).join('\n');
+  $('bCode').textContent='<iframe src="'+url+'"\n  title="仙台国際空港 フロアマップ" width="100%" height="600"\n  style="border:0" allow="geolocation" loading="lazy"></iframe>';
+  f.src=url+(url.includes('?')?'&':'?')+'_r='+Date.now();
+  $('c1Url').textContent=url+'&view=map&solo=1';
+  $('c1Std').href=url;
+  $('info').textContent='画面の幅 '+innerWidth+'px／スポットID '+id;
+}
+sel.addEventListener('change',upd); lang.addEventListener('change',upd);
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($(b.dataset.t).textContent).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1500)})}));
+upd();
+}
+</script>
+</body></html>
