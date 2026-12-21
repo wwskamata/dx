@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MapPenguin 実機確認テスト（リンク・埋め込み）</title>
+<script>
+  window.PW_GATE_CONFIG = { hash: "e86b420ffcb89bab8d2e369c57f841e92ffb37a83df31ec901954c21d46c7cf8", label: "MapPenguin 実機確認テスト" };
+</script>
+<script src="/dx/assets/password-gate.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:#1d2939;background:#fff}
+header{background:#1d2939;color:#fff;padding:14px 16px}
+header h1{font-size:17px;margin:0}
+header p{font-size:12px;margin:4px 0 0;opacity:.8}
+main{max-width:1000px;margin:0 auto;padding:16px}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}
+select{width:100%;font-size:16px;padding:10px;border:1px solid #D0D5DD;border-radius:8px;background:#fff}
+section{margin:24px 0}
+.tag{display:inline-block;background:#C2410C;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:2px 8px;margin-bottom:8px}
+h2{font-size:19px;margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#007bbb;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:12px 24px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.note{font-size:12px;color:#667085;margin-top:6px}
+iframe{width:100%;height:600px;border:1px solid #D0D5DD;border-radius:8px;display:block}
+@media(max-width:767px){iframe{height:480px}}
+.info{font-size:12px;color:#667085;background:#F2F4F7;border-radius:8px;padding:10px 12px}
+</style></head><body>
+<header><h1>MapPenguin 実機確認テスト</h1><p>WWS社内テスト用。公式サイトのページではありません。地図は本番のデジタルマップです。</p></header>
+<main>
+<label for="shop">店舗を選ぶ</label>
+<select id="shop"><option value="7">デイリーヤマザキ</option><option value="8" selected>牛タンレストラン 陣中</option><option value="9">みちのくラウンジ by PRONTO</option><option value="12">だし廊－GoLD－</option><option value="13">SKY SHOP BOOMERANG</option><option value="14">ANA FESTA</option><option value="15">牡蠣と海鮮丼 ふぃっしゃーまん亭</option><option value="16">フラットホワイトコーヒーファクトリー 仙台空港店</option><option value="17">喜久水庵 仙台空港店</option><option value="18">ずんだ茶寮</option><option value="19">M.M.C ORGANIC CAFE 国際線店</option><option value="20">総合売店 萩</option><option value="21">地酒や 華の蔵 空港店</option><option value="22">NISHIKIYA KITCHEN</option><option value="23">ヨネキ十字堂</option><option value="24">えふと 仙台空港</option><option value="25">陣中 仙台空港店</option><option value="26">デューティーフリーショップ 免税売店 VEGA</option><option value="27">Airport Restaurant TREGION GALLEY</option><option value="28">M.M.C ORGANIC CAFÉ</option><option value="29">寿松庵 空港店</option><option value="30">そば処 丸松</option><option value="47">ATM</option><option value="50">展望デッキ「スマイルテラス」</option></select>
+
+<section>
+<span class="tag">提案A：リンク</span>
+<h2>リンクでマップを開く</h2>
+<a id="link" class="btn" href="#" target="_blank" rel="noopener">フロアマップで場所を見る</a>
+<p class="note">別タブで本番マップが開き、この店舗の位置を表示します。</p>
+</section>
+
+<section>
+<span class="tag">提案B：埋め込み</span>
+<h2>フロアマップ（埋め込み）</h2>
+<iframe id="map" title="仙台国際空港 フロアマップ" allow="geolocation"></iframe>
+<p class="note">iframeで本番マップを表示しています。スマホは高さ480px、PCは600pxです。</p>
+</section>
+
+<p class="info" id="info"></p>
+</main>
+<script>
+{
+const BASE='https://sendai-airport.smartmap-pro.com/maps/574bp3oN/parcels/1/';
+const sel=document.getElementById('shop'),link=document.getElementById('link'),f=document.getElementById('map'),info=document.getElementById('info');
+const nudge=()=>{f.style.width='calc(100% - 2px)';setTimeout(()=>{f.style.width='100%'},80)};
+f.addEventListener('load',()=>[800,2500,6000,12000].forEach(t=>setTimeout(nudge,t)));
+let lastW=0;
+function load(force){
+  const w=innerWidth;
+  if(!force&&lastW&&Math.abs(w-lastW)<40)return;
+  lastW=w;
+  const url=BASE+'?s='+sel.value;
+  link.href=url;
+  f.src=url+'&_r='+Date.now();
+  info.textContent='画面の幅 '+w+'px／表示中のスポットID '+sel.value;
+}
+sel.addEventListener('change',()=>load(true));
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>load(false),500)});
+load(true);
+}
+</script>
+</body></html>
