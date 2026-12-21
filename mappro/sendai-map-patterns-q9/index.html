@@ -63,8 +63,21 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 [hidden]{display:none!important}
 .fr iframe{border:0;display:block;transform-origin:0 0}
 @media(max-width:767px){.ctl{grid-template-columns:1fr 1fr}main section{scroll-margin-top:170px}}
-.shot{display:block;width:100%;max-width:260px;height:auto;border:4px solid #0E7490;border-radius:10px}
-.shot.pc{max-width:760px}
+.tabs{display:flex;gap:4px;align-items:flex-end;background:#D0D5DD;padding:6px 6px 0;box-sizing:border-box;max-width:100%}
+.tabs div{display:flex;background:#EAECF0;border-radius:8px 8px 0 0;min-width:0}
+.tabs div.on{background:#fff}
+.tabs button{border:0;background:none;font:inherit;font-size:13px;color:#344054;padding:6px 12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs .on button{font-weight:700}
+.tabs .x{padding:6px 10px 6px 2px;font-weight:700}
+.fr.page{border-color:#1D4ED8}
+.scr{transform-origin:0 0;background:#fff}
+.scr .site,.scr .res{width:100%;height:100%}
+.scr .res img{display:block;width:100%;height:100%;object-fit:cover}
+.imgw{position:relative}
+.hot{position:absolute;z-index:1;padding:0;border:4px solid #F59E0B;border-radius:8px;background:rgba(245,158,11,.12);cursor:pointer}
+.hot:hover,.lnk:hover{background:rgba(245,158,11,.3)}
+.lnk{border:3px solid #F59E0B;border-radius:6px;background:none;color:#1D4ED8;font:inherit;text-decoration:underline;cursor:pointer;padding:2px 8px}
+.hint{font-size:14px;font-weight:700;margin:8px 0 4px}
 .note{font-size:12px;color:#667085}
 .warn{font-size:13px;background:#FEF3F2;border:1px solid #FDA29B;color:#B42318;border-radius:8px;padding:8px 10px}
 </style></head><body>
@@ -89,9 +102,8 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c std">標準実装</span></div>
 <h2>A　全画面で開く（別タブ）</h2>
 <a id="aBtn" class="btn" href="#" target="_blank" rel="noopener">フロアマップで場所を見る ↗</a>
-<p class="note">別タブは、今お使いの端末の画面サイズで開きます。選んだ表示サイズでの見え方は、下の枠で確認できます。</p>
-<div class="fr map" id="aFr"><iframe id="aMap" title="全画面で開いたときの見え方" allow="geolocation" loading="lazy"></iframe></div>
-<p class="note" id="aSize"></p>
+<p class="note">このボタンは、実際に別タブで開きます（お使いの端末の画面サイズ）。リンク元のページから開く流れは、下の枠で体験できます。</p>
+<div data-flow="a"></div>
 <h3>画面の流れ</h3>
 <ol class="flow">
 <li>公式サイトの店舗ページの MAP欄のリンクを押す</li>
@@ -121,7 +133,7 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <div class="mt">フロアマップ</div>
 <div class="mapbox"><iframe id="bMap" title="仙台国際空港 フロアマップ" allow="geolocation"></iframe></div>
 <div class="inf" data-only="other"><h4>店舗情報</h4><div class="cols">
-<dl><dt>店舗名</dt><dd class="shopname"></dd><dt>営業時間</dt><dd>（実際のページの内容）</dd><dt>運営企業</dt><dd>（実際のページの内容）</dd><dt>電話</dt><dd>（実際のページの内容）</dd><dt>FAX</dt><dd>（実際のページの内容）</dd><dt>URL</dt><dd>（実際のページの内容）</dd><dt>MAP</dt><dd>フロアマップ</dd></dl>
+<dl><dt>店舗名</dt><dd class="shopname"></dd><dt>営業時間</dt><dd>（実際のページの内容）</dd><dt>運営企業</dt><dd>（実際のページの内容）</dd><dt>電話</dt><dd>（実際のページの内容）</dd><dt>FAX</dt><dd>（実際のページの内容）</dd><dt>URL</dt><dd>（実際のページの内容）</dd><dt>MAP</dt><dd class="mapdd">フロアマップ</dd></dl>
 <div class="ph">店舗写真</div>
 </div></div>
 </div>
@@ -143,8 +155,8 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <section class="cus" id="c1">
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">本番では未実装</span></div>
 <h2>C1　地図を先に見せ、対象店舗の強調を続ける</h2>
-<img class="shot" data-c="c1" src="sp-c1.jpg" alt="カスタマイズ後の画面案。地図に陣中の位置が丸で強調され、下に店名と詳細を見るボタンの小さなカードがある">
-<p class="note"><span class="szname"></span>の画面案（本番マップ上で、画面だけを一時的に変えて撮影）</p>
+<div data-flow="c1"></div>
+<p class="note">クリック後の画面は、<span class="szname"></span>の画面案です（本番マップ上で、画面だけを一時的に変えて撮影）。例：牛タンレストラン 陣中（ほかの店舗を選んでも変わりません）</p>
 <h3>画面の流れ（カスタマイズ後）</h3>
 <ol class="flow">
 <li>リンクを押すと、別タブで <b>地図が先に</b> 開き、対象店舗を丸で強調。下に小さなカード</li>
@@ -161,8 +173,8 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <section class="cus" id="c2">
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">本番では未実装</span></div>
 <h2>C2　設備（トイレ・エレベーターなど）を直接表示</h2>
-<img class="shot" data-c="c2" src="sp-c2.jpg" alt="カスタマイズ後の画面案。2Fのトイレの位置が丸で強調され、下にトイレのカードがある">
-<p class="note"><span class="szname"></span>の画面案（本番マップ上で、画面だけを一時的に変えて撮影）。例：トイレ（スポットID 59）</p>
+<div data-flow="c2"></div>
+<p class="note">クリック後の画面は、<span class="szname"></span>の画面案です（本番マップ上で、画面だけを一時的に変えて撮影）。例：2Fのトイレ（スポットID 59）</p>
 <h3>今の標準の動き</h3>
 <p class="ng">✕ 設備のカテゴリーは ?s= で開けず、マップの初期表示のままになります。</p>
 <a class="btn gray" href="https://sendai-airport.smartmap-pro.com/maps/574bp3oN/parcels/1/?s=59" target="_blank" rel="noopener">比較用：今の標準で ?s=59 を開く ↗</a>
@@ -182,34 +194,98 @@ size.value=innerWidth<768?'sp':'pc';
 const LANGS=[['日本語',''],['English','en'],['简体中文','zh-CN'],['繁體中文','zh-TW'],['한국어','ko']];
 const u=(id,l)=>BASE+(l||'')+'?s='+id;
 // 表示サイズごとの枠の大きさ（px）。画面に入らないときは縮小して見せる
-const SIZES={pc:{a:[1280,720],b:[1200,760],m:[1134,600]},sp:{a:[375,667],b:[375,667],m:[341,480]}};
-// 枠・縮小する中身・地図・説明
-const FR=[['a',$('aFr'),$('aMap'),$('aMap'),$('aSize')],['b',$('bFr'),$('site'),$('bMap'),$('bSize')]];
+const SIZES={pc:{a:[1200,815],b:[1200,760],m:[1134,600]},sp:{a:[375,812],b:[375,667],m:[341,480]}};
+// リンク元ページのリンクの位置（左・上・幅・高さ px。画像の左上から）
+const HOT={pc:{shop:[199,514,128,15],toilet:[547,498,130,48]},sp:{shop:[127,323,109,13],toilet:[263,579,80,31]}};
+// リンクで開くパターンの枠（リンク元のページ → クリック → 別タブの画面）を作る
+const FLOW={
+  a:{page:'店舗ページ',hot:'shop',msg:'別タブでマップが開いた状態です。本番の地図で、実際に操作できます。'},
+  c1:{page:'店舗ページ',hot:'shop',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。'},
+  c2:{page:'トイレのページ',hot:'toilet',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。'}
+};
+Object.entries(FLOW).forEach(([k,o])=>{
+  const root=document.querySelector('[data-flow="'+k+'"]');
+  root.innerHTML='<p class="hint"></p><div class="mock">再現モック（WWS作成）。仙台空港の公式サイトではありません</div>'
+    +'<div class="tabs"><div><button type="button">'+o.page+'</button></div><div hidden><button type="button">フロアマップ</button><button type="button" class="x" aria-label="フロアマップのタブを閉じる">×</button></div></div>'
+    +'<div class="fr" id="'+k+'Fr"><div class="scr"><div class="res" hidden>'
+    +(k==='a'?'<iframe id="aMap" title="全画面で開いたときの見え方" allow="geolocation"></iframe>':'<img data-c="'+k+'" alt="カスタマイズ後の画面案。'+(k==='c1'?'地図に陣中の位置が丸で強調され、下に店名と詳細を見るボタンの小さなカードがある':'2Fのトイレの位置が丸で強調され、下にトイレのカードがある')+'">')
+    +'</div></div></div><p class="note"></p>';
+  const page=$('site').cloneNode(true); page.removeAttribute('id');
+  page.setAttribute('aria-label',o.page+'の再現');
+  page.querySelectorAll('.mt,.mapbox').forEach(e=>e.remove());
+  if(k==='c1'){page.querySelectorAll('[data-only="other"]').forEach(e=>e.remove());page.querySelectorAll('[data-only]').forEach(e=>e.removeAttribute('data-only'))}
+  if(k==='c2'){[...page.children].slice(1).forEach(e=>e.remove());page.insertAdjacentHTML('beforeend','<img data-s="toilet" alt="トイレ/多機能トイレのページ。階ごとにMAPボタンがある">')}
+  // リンクの位置に、クリックできる黄色の枠を重ねる
+  const img=page.querySelector('[data-s="'+(k==='c2'?'toilet':'bottom')+'"]'),w=document.createElement('div');
+  w.className='imgw'; if(img.dataset.only){w.dataset.only=img.dataset.only;img.removeAttribute('data-only')}
+  img.replaceWith(w); w.append(img);
+  w.insertAdjacentHTML('beforeend','<button type="button" class="hot" aria-label="'+(k==='c2'?'2FのMAP':'フロアマップ')+'を開く"></button>');
+  const dd=page.querySelector('.mapdd'); if(dd)dd.innerHTML='<button type="button" class="lnk">フロアマップ</button>';
+  root.querySelector('.scr').prepend(page);
+  const [t1,t2]=root.querySelectorAll('.tabs>div'),res=root.querySelector('.res');
+  o.root=root; o.pageEl=page;
+  o.show=on=>{
+    page.hidden=on; res.hidden=!on; if(on)t2.hidden=false;
+    t1.classList.toggle('on',!on); t2.classList.toggle('on',on);
+    $(k+'Fr').className='fr '+(on?'map':'page');
+    root.querySelector('.hint').textContent=on?'② '+o.msg+'タブの × で元のページに戻ります。':'① 黄色の枠のリンクを押してください。別タブでマップが開きます。';
+    if(on){loadMaps();const m=res.querySelector('iframe');if(m)nudge(m)}else toLink(o);
+  };
+  page.querySelectorAll('.hot,.lnk').forEach(e=>e.addEventListener('click',()=>o.show(true)));
+  t1.firstChild.addEventListener('click',()=>o.show(false));
+  t2.firstChild.addEventListener('click',()=>o.show(true));
+  t2.lastChild.addEventListener('click',()=>{o.show(false);t2.hidden=true});
+});
+const shown=e=>e.getClientRects().length>0;
+// パターン・枠・縮小する中身・地図・説明
+const FR=[...Object.keys(FLOW).map(k=>{const t=FLOW[k].root;return [k,$(k+'Fr'),t.querySelector('.scr'),k==='a'?$('aMap'):null,t.lastChild]}),['b',$('bFr'),$('site'),$('bMap'),$('bSize')]];
+const MAPS=[$('aMap'),$('bMap')];
 function fit(){
-  $('site').classList.toggle('sp',size.value==='sp');
+  const S=SIZES[size.value];
+  document.querySelectorAll('.site').forEach(e=>e.classList.toggle('sp',size.value==='sp'));
   FR.forEach(([k,box,f,,cap])=>{
     if($(k).hidden)return;
-    const [w,h]=SIZES[size.value][k],z=Math.min(1,(box.parentElement.clientWidth-38)/w);
+    const [w,h]=S[k==='b'?'b':'a'],z=Math.min(1,($(k).clientWidth-38)/w);
     f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+z+')';
     box.style.width=w*z+'px';box.style.height=h*z+'px';
-    cap.textContent=(k==='b'?'ページの画面 ':'枠の大きさ ')+w+'×'+h+'px'+(z<1?'（'+Math.round(z*100)+'%に縮小して表示）':'');
+    cap.textContent='ページの画面 '+w+'×'+h+'px'+(z<1?'（'+Math.round(z*100)+'%に縮小して表示）':'')+(k==='b'?'／地図の枠 '+S.m.join('×')+'px':'');
+    $(k).querySelectorAll('.mock,.tabs').forEach(e=>e.style.width=box.offsetWidth+'px');
   });
-  const [mw,mh]=SIZES[size.value].m,m=$('bMap');
-  m.style.width=mw+'px';m.style.height=mh+'px';
-  $('bSize').textContent+='／地図の枠 '+mw+'×'+mh+'px';
-  $('bMock').style.width=$('bFr').offsetWidth+'px';
+  [[$('aMap'),S.a],[$('bMap'),S.m]].forEach(([m,[w,h]])=>{m.style.width=w+'px';m.style.height=h+'px'});
+  document.querySelectorAll('.hot').forEach(e=>{
+    const [x,y,w,h]=HOT[size.value][e.closest('#c2')?'toilet':'shop'],g=10;
+    e.style.cssText='left:'+(x-g)+'px;top:'+(y-g)+'px;width:'+(w+g*2)+'px;height:'+(h+g*2)+'px';
+  });
 }
-const nudge=f=>{if(f.closest('section').hidden)return;const w=SIZES[size.value][f.id==='aMap'?'a':'m'][0];f.style.width=(w-2)+'px';setTimeout(fit,80)};
-FR.forEach(([,,,f])=>f.addEventListener('load',()=>[800,2500,6000].forEach(t=>setTimeout(()=>nudge(f),t))));
+const nudge=f=>{if(!shown(f))return;const w=SIZES[size.value][f.id==='aMap'?'a':'m'][0];f.style.width=(w-2)+'px';setTimeout(fit,80)};
+MAPS.forEach(f=>f.addEventListener('load',()=>[800,2500,6000].forEach(t=>setTimeout(()=>nudge(f),t))));
+// 隠れている地図は読み込まない（隠れたまま読み込むと、地図が小さく描かれるため）。表示したときに読み込む
+function loadMaps(){
+  const url=u(sel.value,lang.value),key=url+'|'+size.value;
+  MAPS.forEach(f=>{
+    if(!shown(f)||f.dataset.key===key)return;
+    f.dataset.key=key; f.src=url+'&_r='+Date.now();
+  });
+}
+const ready=t=>Promise.all([...t.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>new Promise(requestAnimationFrame));
+// リンク元のページを、リンクが見える位置までスクロールする
+function toLink(o){
+  const t=o.pageEl;
+  ready(t).then(()=>{
+    const e=[...t.querySelectorAll('.hot,.lnk')].find(shown); if(!e)return;
+    let y=0; for(let n=e;n&&n!==t;n=n.offsetParent)y+=n.offsetTop;
+    t.scrollTop=y-t.clientHeight*.55;
+  });
+}
 // 枠の中を、地図の見出しが見える位置までスクロールする
 function toMap(){
-  const t=$('site'),y=()=>{t.scrollTop=t.querySelector('.mt').offsetTop-t.querySelector('.hd').offsetHeight-16};
-  Promise.all([...t.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>requestAnimationFrame(y));
+  const t=$('site');
+  ready(t).then(()=>{t.scrollTop=t.querySelector('.mt').offsetTop-t.querySelector('.hd').offsetHeight-16});
 }
 function updSize(){
   const v=size.value;
-  document.querySelectorAll('#site [data-s]').forEach(i=>i.src='site-'+v+'-'+i.dataset.s+'.jpg');
-  document.querySelectorAll('.shot').forEach(i=>{i.src=v+'-'+i.dataset.c+'.jpg';i.classList.toggle('pc',v==='pc')});
+  document.querySelectorAll('.site [data-s]').forEach(i=>i.src='site-'+v+'-'+i.dataset.s+'.jpg');
+  document.querySelectorAll('[data-c]').forEach(i=>i.src=v+'-'+i.dataset.c+'.jpg');
   document.querySelectorAll('.szname').forEach(e=>e.textContent=v==='pc'?'PC':'スマホ');
   fit();
 }
@@ -221,21 +297,16 @@ function upd(){
   $('aCode').textContent='<a href="'+url+'" target="_blank" rel="noopener">フロアマップ（'+name+'）</a>';
   $('aLang').textContent=LANGS.map(([n,c])=>n+'\n'+u(id,c)).join('\n');
   $('bCode').textContent='<iframe src="'+url+'"\n  title="仙台国際空港 フロアマップ" width="100%" height="600"\n  style="border:0" allow="geolocation" loading="lazy"></iframe>';
-  // 隠れている地図は読み込まない（隠れたまま読み込むと、地図が小さく描かれるため）。表示したときに読み込む
-  const key=url+'|'+size.value;
-  FR.forEach(([k,,,f])=>{
-    if($(k).hidden||f.dataset.key===key)return;
-    f.dataset.key=key; f.src=url+'&_r='+Date.now();
-  });
+  loadMaps();
   $('c1Url').textContent=url+'&view=map&solo=1';
   $('c1Std').href=url;
-  toMap();
+  toMap(); Object.values(FLOW).forEach(toLink);
   $('info').textContent='画面の幅 '+innerWidth+'px／スポットID '+id;
 }
 // パターンで絞り込む（空＝すべて）
 function filterPat(){
   document.querySelectorAll('main section').forEach(e=>e.hidden=!!pat.value&&e.id!==pat.value);
-  fit(); upd(); FR.forEach(([,,,f])=>nudge(f));
+  fit(); upd(); MAPS.forEach(nudge);
   if(pat.value)$(pat.value).scrollIntoView();
 }
 pat.addEventListener('change',filterPat);
@@ -244,7 +315,7 @@ document.querySelectorAll('.ov a').forEach(a=>a.addEventListener('click',()=>{co
 sel.addEventListener('change',upd); lang.addEventListener('change',upd);
 size.addEventListener('change',()=>{updSize();upd()}); addEventListener('resize',fit);
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($(b.dataset.t).textContent).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1500)})}));
-updSize(); upd();
+updSize(); Object.values(FLOW).forEach(o=>o.show(false)); upd();
 }
 </script>
 </body></html>
