@@ -45,21 +45,12 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 .site{position:relative;overflow-y:auto;overscroll-behavior:auto;transform-origin:0 0;background:#fff;color:#333;font:16px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif}
 .site .hd{position:sticky;top:0;z-index:2;background:#fff}
 .site img{display:block;width:100%;height:auto}
-.site .in{padding:0 32px}
-.site .nm{font-size:30px;line-height:1.4;font-weight:700;margin:28px 0 16px}
+.site .in{padding:0 32px 32px}
 .site .mt{font-size:24px;line-height:1.4;font-weight:700;margin:36px 0 10px}
 .site .mapbox{border:1px solid #D0D5DD;border-radius:8px;overflow:hidden;background:#eee}
-.site .inf{background:#EEE;margin:56px 0 40px;padding:24px 80px 40px}
-.site .inf h4{font-size:24px;font-weight:500;text-align:center;margin:0 -80px 48px;padding-bottom:8px;border-bottom:2px solid;border-image:linear-gradient(90deg,#3BAE6A,#2C74B3) 1}
-.site .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.site dl{display:grid;grid-template-columns:84px 1fr;gap:4px 0;margin:0;font-size:14px;line-height:1.5}
-.site dt{background:#CCC;padding:9px 13px}.site dd{background:#fff;margin:0;padding:9px 13px}
-.site .ph{aspect-ratio:4/3;background:#DDD;color:#667085;font-size:14px;display:flex;align-items:center;justify-content:center}
 .site.sp{font-size:14px}
-.site.sp .in{padding:0 16px}
-.site.sp .nm{font-size:22px;margin-top:18px}.site.sp .mt{font-size:18px}
-.site.sp .inf{padding:16px 10px 24px;margin:40px 0 24px}.site.sp .inf h4{font-size:18px;margin:0 -10px 28px}
-.site.sp .cols{grid-template-columns:1fr;gap:18px}.site.sp dl{font-size:12px}
+.site.sp .in{padding:0 16px 32px}
+.site.sp .mt{font-size:18px}
 [hidden]{display:none!important}
 .fr iframe{border:0;display:block;transform-origin:0 0}
 @media(max-width:767px){.ctl{grid-template-columns:1fr 1fr}main section{scroll-margin-top:170px}}
@@ -73,10 +64,8 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 .scr{transform-origin:0 0;background:#fff}
 .scr .site,.scr .res{width:100%;height:100%}
 .scr .res img{display:block;width:100%;height:100%;object-fit:cover}
-.imgw{position:relative}
 .hot{position:absolute;z-index:1;padding:0;border:4px solid #F59E0B;border-radius:8px;background:rgba(245,158,11,.12);cursor:pointer}
-.hot:hover,.lnk:hover{background:rgba(245,158,11,.3)}
-.lnk{border:3px solid #F59E0B;border-radius:6px;background:none;color:#1D4ED8;font:inherit;text-decoration:underline;cursor:pointer;padding:2px 8px}
+.hot:hover{background:rgba(245,158,11,.3)}
 .hint{font-size:14px;font-weight:700;margin:8px 0 4px}
 .note{font-size:12px;color:#667085}
 .warn{font-size:13px;background:#FEF3F2;border:1px solid #FDA29B;color:#B42318;border-radius:8px;padding:8px 10px}
@@ -127,20 +116,15 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <div class="mock" id="bMock">再現モック（WWS作成）。仙台空港の公式サイトではありません</div>
 <div class="fr" id="bFr"><div class="site" id="site" tabindex="0" aria-label="店舗ページの再現">
 <div class="hd"><img data-s="head" src="site-pc-head.jpg" alt="公式サイトのヘッダー"></div>
-<img data-only="8" data-s="top" src="site-pc-top.jpg" alt="牛タンレストラン 陣中のページ。店舗の紹介、おすすめ商品、空弁の紹介">
+<img data-p="top" alt="店舗ページの本文">
 <div class="in">
-<div data-only="other"><div class="nm shopname"></div><div class="note">（実際のページでは、ここに店舗の紹介が入ります）</div></div>
 <div class="mt">フロアマップ</div>
 <div class="mapbox"><iframe id="bMap" title="仙台国際空港 フロアマップ" allow="geolocation"></iframe></div>
-<div class="inf" data-only="other"><h4>店舗情報</h4><div class="cols">
-<dl><dt>店舗名</dt><dd class="shopname"></dd><dt>営業時間</dt><dd>（実際のページの内容）</dd><dt>運営企業</dt><dd>（実際のページの内容）</dd><dt>電話</dt><dd>（実際のページの内容）</dd><dt>FAX</dt><dd>（実際のページの内容）</dd><dt>URL</dt><dd>（実際のページの内容）</dd><dt>MAP</dt><dd class="mapdd">フロアマップ</dd></dl>
-<div class="ph">店舗写真</div>
-</div></div>
 </div>
-<img data-only="8" data-s="bottom" src="site-pc-bottom.jpg" alt="店舗情報、お支払い方法、フッター">
+<img data-p="bottom" alt="店舗情報、フッター">
 </div></div>
 <p class="note" id="bSize"></p>
-<p class="note">ページの部分は公式サイトの画面の画像です（2026年12月22日撮影、「牛タンレストラン 陣中」）。ほかの店舗を選ぶと、ヘッダー以外は簡易表示になります。言語の切替は地図だけに効きます（ページは日本語のみ）。メニューなどのリンクは動きません。</p>
+<p class="note">ページの部分は公式サイトの画面の画像です（2026年12月22日撮影）。「店舗を選ぶ」で、その店舗の実際のページに変わります。「ATM」は、マップに登録されているリンク先が「外貨両替」のページのため、そのページを表示します。言語の切替は地図だけに効きます（ページは日本語のみ）。メニューなどのリンクは動きません。</p>
 <h3>画面の流れ</h3>
 <ol class="flow">
 <li>店舗ページを開くと、ページ内の枠にマップが出る（対象店舗の詳細を表示）<br><span class="ng">✕ スマホは詳細が枠全体を覆い、地図が見えない</span></li>
@@ -195,13 +179,13 @@ const LANGS=[['日本語',''],['English','en'],['简体中文','zh-CN'],['繁體
 const u=(id,l)=>BASE+(l||'')+'?s='+id;
 // 表示サイズごとの枠の大きさ（px）。画面に入らないときは縮小して見せる
 const SIZES={pc:{a:[1200,815],b:[1200,760],m:[1134,600]},sp:{a:[375,812],b:[375,667],m:[341,480]}};
-// リンク元ページのリンクの位置（左・上・幅・高さ px。画像の左上から）
-const HOT={pc:{shop:[199,514,128,15],toilet:[547,498,130,48]},sp:{shop:[127,323,109,13],toilet:[263,579,80,31]}};
+// リンク元ページのリンクの位置（左・上・幅・高さ px。ページの左上から）。キーはスポットID、toilet はトイレのページ
+const HOT={"7":{"sp":[137,1857,109,13],"pc":[242,2595,128,15]},"8":{"sp":[127,2390,109,13],"pc":[199,2935,128,15]},"9":{"sp":[127,1816,109,13],"pc":[220,2265,128,15]},"12":{"sp":[146,1954,109,13],"pc":[255,2499,128,15]},"13":{"sp":[153,2418,109,13],"pc":[264,2821,128,15]},"14":{"sp":[127,1679,109,13],"pc":[222,2197,128,15]},"15":{"sp":[127,1750,109,13],"pc":[201,2284,128,15]},"16":{"sp":[127,1817,109,13],"pc":[206,2306,128,15]},"17":{"sp":[127,1681,109,13],"pc":[217,2247,128,15]},"18":{"sp":[153,1629,109,13],"pc":[264,2220,128,15]},"19":{"pc":[243,2266,128,15],"sp":[138,1640,109,13]},"20":{"sp":[127,4025,109,13],"pc":[220,4527,128,15]},"21":{"sp":[127,1697,109,13],"pc":[221,2253,128,15]},"22":{"sp":[143,1560,109,13],"pc":[251,2198,128,15]},"23":{"pc":[281,2143,128,15],"sp":[165,1426,109,13]},"24":{"pc":[279,2216,128,15],"sp":[163,1678,109,13]},"25":{"sp":[127,1586,109,13],"pc":[199,2162,128,15]},"26":{"sp":[127,5834,109,13],"pc":[217,6130,128,15]},"27":{"pc":[230,2156,128,15],"sp":[128,1462,109,13]},"28":{"sp":[138,1682,109,13],"pc":[244,2270,128,15]},"29":{"sp":[135,1702,109,13],"pc":[240,2277,128,15]},"30":{"sp":[135,1698,109,13],"pc":[240,2277,128,15]},"47":{"pc":[547,1105,130,48],"sp":[263,1080,80,31]},"50":{"pc":[547,922,130,48],"sp":[263,910,80,31]},"toilet":{"pc":[547,641,130,48],"sp":[263,635,80,31]}};
 // リンクで開くパターンの枠（リンク元のページ → クリック → 別タブの画面）を作る
 const FLOW={
-  a:{page:'店舗ページ',hot:'shop',msg:'別タブでマップが開いた状態です。本番の地図で、実際に操作できます。'},
-  c1:{page:'店舗ページ',hot:'shop',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。'},
-  c2:{page:'トイレのページ',hot:'toilet',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。'}
+  a:{page:'店舗ページ',msg:'別タブでマップが開いた状態です。本番の地図で、実際に操作できます。'},
+  c1:{page:'店舗ページ',shop:'8',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。'},
+  c2:{page:'トイレのページ',shop:'toilet',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。'}
 };
 Object.entries(FLOW).forEach(([k,o])=>{
   const root=document.querySelector('[data-flow="'+k+'"]');
@@ -212,15 +196,11 @@ Object.entries(FLOW).forEach(([k,o])=>{
     +'</div></div></div><p class="note"></p>';
   const page=$('site').cloneNode(true); page.removeAttribute('id');
   page.setAttribute('aria-label',o.page+'の再現');
-  page.querySelectorAll('.mt,.mapbox').forEach(e=>e.remove());
-  if(k==='c1'){page.querySelectorAll('[data-only="other"]').forEach(e=>e.remove());page.querySelectorAll('[data-only]').forEach(e=>e.removeAttribute('data-only'))}
+  page.querySelector('.in').remove();
+  if(k==='c1')page.querySelectorAll('[data-p]').forEach(e=>e.dataset.shop=o.shop);
   if(k==='c2'){[...page.children].slice(1).forEach(e=>e.remove());page.insertAdjacentHTML('beforeend','<img data-s="toilet" alt="トイレ/多機能トイレのページ。階ごとにMAPボタンがある">')}
   // リンクの位置に、クリックできる黄色の枠を重ねる
-  const img=page.querySelector('[data-s="'+(k==='c2'?'toilet':'bottom')+'"]'),w=document.createElement('div');
-  w.className='imgw'; if(img.dataset.only){w.dataset.only=img.dataset.only;img.removeAttribute('data-only')}
-  img.replaceWith(w); w.append(img);
-  w.insertAdjacentHTML('beforeend','<button type="button" class="hot" aria-label="'+(k==='c2'?'2FのMAP':'フロアマップ')+'を開く"></button>');
-  const dd=page.querySelector('.mapdd'); if(dd)dd.innerHTML='<button type="button" class="lnk">フロアマップ</button>';
+  page.insertAdjacentHTML('beforeend','<button type="button" class="hot" aria-label="'+(k==='c2'?'2FのMAP':'フロアマップ')+'を開く"></button>');
   root.querySelector('.scr').prepend(page);
   const [t1,t2]=root.querySelectorAll('.tabs>div'),res=root.querySelector('.res');
   o.root=root; o.pageEl=page;
@@ -231,7 +211,7 @@ Object.entries(FLOW).forEach(([k,o])=>{
     root.querySelector('.hint').textContent=on?'② '+o.msg+'タブの × で元のページに戻ります。':'① 黄色の枠のリンクを押してください。別タブでマップが開きます。';
     if(on){loadMaps();const m=res.querySelector('iframe');if(m)nudge(m)}else toLink(o);
   };
-  page.querySelectorAll('.hot,.lnk').forEach(e=>e.addEventListener('click',()=>o.show(true)));
+  page.querySelector('.hot').addEventListener('click',()=>o.show(true));
   t1.firstChild.addEventListener('click',()=>o.show(false));
   t2.firstChild.addEventListener('click',()=>o.show(true));
   t2.lastChild.addEventListener('click',()=>{o.show(false);t2.hidden=true});
@@ -252,9 +232,9 @@ function fit(){
     $(k).querySelectorAll('.mock,.tabs').forEach(e=>e.style.width=box.offsetWidth+'px');
   });
   [[$('aMap'),S.a],[$('bMap'),S.m]].forEach(([m,[w,h]])=>{m.style.width=w+'px';m.style.height=h+'px'});
-  document.querySelectorAll('.hot').forEach(e=>{
-    const [x,y,w,h]=HOT[size.value][e.closest('#c2')?'toilet':'shop'],g=10;
-    e.style.cssText='left:'+(x-g)+'px;top:'+(y-g)+'px;width:'+(w+g*2)+'px;height:'+(h+g*2)+'px';
+  Object.values(FLOW).forEach(o=>{
+    const [x,y,w,h]=HOT[o.shop||sel.value][size.value],g=10;
+    o.pageEl.querySelector('.hot').style.cssText='left:'+(x-g)+'px;top:'+(y-g)+'px;width:'+(w+g*2)+'px;height:'+(h+g*2)+'px';
   });
 }
 const nudge=f=>{if(!shown(f))return;const w=SIZES[size.value][f.id==='aMap'?'a':'m'][0];f.style.width=(w-2)+'px';setTimeout(fit,80)};
@@ -272,9 +252,7 @@ const ready=t=>Promise.all([...t.querySelectorAll('img')].map(i=>i.decode().catc
 function toLink(o){
   const t=o.pageEl;
   ready(t).then(()=>{
-    const e=[...t.querySelectorAll('.hot,.lnk')].find(shown); if(!e)return;
-    let y=0; for(let n=e;n&&n!==t;n=n.offsetParent)y+=n.offsetTop;
-    t.scrollTop=y-t.clientHeight*.55;
+    t.scrollTop=t.querySelector('.hot').offsetTop-t.clientHeight*.55;
   });
 }
 // 枠の中を、地図の見出しが見える位置までスクロールする
@@ -291,8 +269,12 @@ function updSize(){
 }
 function upd(){
   const id=sel.value,l=lang.value,url=u(id,l),name=sel.options[sel.selectedIndex].text;
-  document.querySelectorAll('.shopname').forEach(e=>e.textContent=name);
-  document.querySelectorAll('[data-only]').forEach(e=>e.hidden=(e.dataset.only==='8')!==(id==='8'));
+  // 店舗ページの画像を、選んだ店舗のものにする（陣中は最初に撮影した画像を使う）
+  document.querySelectorAll('.site [data-p]').forEach(i=>{
+    const n=i.dataset.shop||id,f=n==='8'?'site-'+size.value+'-'+i.dataset.p+'.jpg':'shops/'+n+'-'+size.value+'-'+i.dataset.p+'.webp';
+    if(i.getAttribute('src')!==f)i.src=f;
+  });
+  fit();
   $('aBtn').href=url; $('aUrl').textContent=url;
   $('aCode').textContent='<a href="'+url+'" target="_blank" rel="noopener">フロアマップ（'+name+'）</a>';
   $('aLang').textContent=LANGS.map(([n,c])=>n+'\n'+u(id,c)).join('\n');
