@@ -24,6 +24,7 @@ table.ov{width:100%;border-collapse:collapse;font-size:13px;background:#fff;marg
 section{background:#fff;border:1px solid #E4E7EC;border-radius:12px;padding:16px;margin:18px 0}
 section{scroll-margin-top:96px}
 section.std{border-top:6px solid #1F3A5F}
+section.cur{border-top:6px solid #98A2B3}
 section.emb{border-top:6px solid #6941C6}
 section.cus{border-top:6px solid #C2410C}
 h2{font-size:19px;margin:6px 0 8px}
@@ -52,6 +53,7 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 .site.sp .in{padding:0 16px 32px}
 .site.sp .mt{font-size:18px}
 [hidden]{display:none!important}
+body:not(.szsp) .spo,.szsp .pco{display:none}
 .fr iframe{border:0;display:block;transform-origin:0 0}
 @media(max-width:767px){.ctl{grid-template-columns:1fr 1fr}main section{scroll-margin-top:170px}}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -74,12 +76,46 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 .hot:hover{background:rgba(245,158,11,.3)}
 .hint{font-size:14px;font-weight:700;margin:8px 0 4px}
 .note{font-size:12px;color:#667085}
+/* 公式サイトからの画面遷移の流れ図。青の枠＝公式サイト、緑青の枠＝デジタルマップ */
+.fd{margin:10px 0 18px}
+.fdkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:0 0 4px}
+.fdkey b{border:3px solid;border-radius:6px;padding:0 6px}
+.fdkey .s{color:#1D4ED8;background:#BFDBFE}.fdkey .m{color:#0E7490;background:#A5F3FC}
+.fdkey .h{border-color:#F59E0B}.fdkey .e{border:2px solid #0E7490;background:rgba(14,116,144,.16);color:#0E7490}
+.lane{display:flex;align-items:flex-start;max-width:1330px}
+.st{flex:0 1 330px;min-width:0;margin:0}
+.lane.sp .st{flex-basis:200px}
+.scrn{position:relative;border:5px solid #0E7490;background:#A5F3FC;border-radius:12px;padding:8px}
+.scrn.s{border-color:#1D4ED8;background:#BFDBFE}
+.scrn>div{position:relative}
+.scrn img{display:block;width:100%;height:auto;border-radius:4px}
+.scrn i{position:absolute;box-sizing:content-box;margin:-3px 0 0 -3px;border:3px solid #F59E0B;border-radius:7px;box-shadow:0 0 0 2px #fff}
+.scrn i.e{box-sizing:border-box;margin:0;border:3px solid #0E7490;background:rgba(14,116,144,.07);border-radius:4px;box-shadow:none}
+.st figcaption{font-size:13px;line-height:1.5;margin-top:6px}
+.st figcaption b:first-child{background:#0E7490;color:#fff;border-radius:5px;padding:0 6px;margin-right:4px}
+.st figcaption.s b:first-child{background:#1D4ED8}
+.go{flex:0 0 96px;text-align:center;font-size:13px;font-weight:700;line-height:1.4;color:#C2410C;padding:60px 4px 0}
+.go span{display:block;font-size:34px;line-height:1}
+.go .d{display:none}
+.back{position:relative;max-width:1330px;font-size:13px;font-weight:700;color:#1F3A5F;margin:4px 0 0}
+.back.ln{border:solid transparent;border-width:0 0 0 0;padding:0 0 0 14px}
+@media(min-width:900px){
+.back.ln{height:30px;margin:8px 0 26px 60px;border:3px dotted #1F3A5F;border-top:0;border-radius:0 0 10px 10px;padding:0}
+.back.ln::before{content:"▲";position:absolute;left:-10px;top:-12px;font-size:16px;line-height:1}
+.back.ln span{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:#fff;padding:0 8px;white-space:nowrap}
+}
+@media(max-width:899px){
+.lane{flex-direction:column;align-items:center}
+.st,.lane.sp .st{flex:none;width:100%}.lane.sp .st{max-width:230px}
+.go{flex:none;padding:6px 0}.go .r{display:none}.go .d{display:block}
+.back{text-align:center}
+}
 .warn{font-size:13px;background:#FEF3F2;border:1px solid #FDA29B;color:#B42318;border-radius:8px;padding:8px 10px}
 </style></head><body>
 <header><h1>MapPenguin 表示パターン確認</h1><p>WWS社内・シルフィード様確認用。公式サイトのページではありません。「現行版」は空港の本番マップ、「最新版」はWWSのデモ（商業施設のサンプル）です。</p></header>
 <main>
 <div class="ctl">
-<div><label for="pat">パターン</label><select id="pat"><option value="">すべて</option><option value="a">A 全画面で開く</option><option value="b">B ページ内に埋め込む</option><option value="c1">C1 地図を先に見せる・強調を続ける</option><option value="c2">C2 設備を直接表示</option><option value="d">D 最新版の画面にアップデートする</option></select></div>
+<div><label for="pat">パターン</label><select id="pat"><option value="">すべて</option><option value="now">現在の公式サイト</option><option value="a">A 全画面で開く</option><option value="b">B ページ内に埋め込む</option><option value="c1">C1 地図を先に見せる・強調を続ける</option><option value="c2">C2 設備を直接表示</option><option value="d">D 最新版の画面にアップデートする</option></select></div>
 <div><label for="shop">店舗を選ぶ</label><select id="shop"><option value="7">デイリーヤマザキ</option><option value="8" selected>牛タンレストラン 陣中</option><option value="9">みちのくラウンジ by PRONTO</option><option value="12">だし廊－GoLD－</option><option value="13">SKY SHOP BOOMERANG</option><option value="14">ANA FESTA</option><option value="15">牡蠣と海鮮丼 ふぃっしゃーまん亭</option><option value="16">フラットホワイトコーヒーファクトリー 仙台空港店</option><option value="17">喜久水庵 仙台空港店</option><option value="18">ずんだ茶寮</option><option value="19">M.M.C ORGANIC CAFE 国際線店</option><option value="20">総合売店 萩</option><option value="21">地酒や 華の蔵 空港店</option><option value="22">NISHIKIYA KITCHEN</option><option value="23">ヨネキ十字堂</option><option value="24">えふと 仙台空港</option><option value="25">陣中 仙台空港店</option><option value="26">デューティーフリーショップ 免税売店 VEGA</option><option value="27">Airport Restaurant TREGION GALLEY</option><option value="28">M.M.C ORGANIC CAFÉ</option><option value="29">寿松庵 空港店</option><option value="30">そば処 丸松</option><option value="47">ATM</option><option value="50">展望デッキ「スマイルテラス」</option></select></div>
 <div><label for="lang">マップの言語</label><select id="lang"><option value="">日本語</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ko">한국어</option></select></div>
 <div><label for="size">表示サイズ</label><select id="size"><option value="pc">PC</option><option value="sp">スマホ（SP）</option></select></div>
@@ -95,9 +131,18 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 </table>
 <p class="note">最新版の画面は、空港の本番マップにはまだ入っていません。そのため、A〜C2では、現行版の横にWWSの最新版デモを並べています。デモが読み込み中のまま進まないときは、ページを再読み込みしてください。</p>
 
+<section class="cur" id="now">
+<div class="chips"><span class="c no">今の公式サイト</span></div>
+<h2>現在　公式サイトのリンクは、画像のフロアマップにつながる</h2>
+<div class="fd" data-fd="now"></div>
+</section>
+
 <section class="std" id="a">
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c std">標準実装</span></div>
 <h2>A　全画面で開く（別タブ）</h2>
+<h3>公式サイトからの画面遷移の流れ</h3>
+<div class="fd" data-fd="a"></div>
+<h3>実際に動かす</h3>
 <a id="aBtn" class="btn" href="#" target="_blank" rel="noopener">フロアマップで場所を見る ↗</a>
 <p class="note">このボタンは、実際に別タブで開きます（お使いの端末の画面サイズ）。リンク元のページから開く流れは、下の枠で体験できます。</p>
 <div data-flow="a"></div>
@@ -120,6 +165,9 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <section class="emb" id="b">
 <div class="chips"><span class="c embc">▣ 埋め込み型</span><span class="c std">標準実装</span></div>
 <h2>B　店舗ページ内に埋め込む（iframe）</h2>
+<h3>公式サイトからの画面遷移の流れ</h3>
+<div class="fd" data-fd="b"></div>
+<h3>実際に動かす</h3>
 <p class="note">公式サイトの店舗ページに地図を埋め込んだ状態の再現です。枠の中を上下にスクロールすると、ページ全体を見られます。左は空港の本番マップ、右は同じ場所に最新版デモを埋め込んだ場合です。どちらも実際に操作できます。</p>
 <div class="pair"><div class="col">
 <p class="colh">現行版<small>空港の本番マップ（標準実装）</small></p>
@@ -150,6 +198,9 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <section class="cus" id="c1">
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">本番では未実装</span></div>
 <h2>C1　地図を先に見せ、対象店舗の強調を続ける</h2>
+<h3>公式サイトからの画面遷移の流れ</h3>
+<div class="fd" data-fd="c1"></div>
+<h3>実際に動かす</h3>
 <div data-flow="c1"></div>
 <p class="note">クリック後の画面は、<span class="szname"></span>の画面案です。左は空港の本番マップ上で、画面だけを一時的に変えて撮影しました（例：牛タンレストラン 陣中。ほかの店舗を選んでも変わりません）。右は最新版デモの画面に、強調の丸とカードを重ねて作りました（例：総合案内所）</p>
 <h3>画面の流れ（カスタマイズ後）</h3>
@@ -168,6 +219,9 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <section class="cus" id="c2">
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">本番では未実装</span></div>
 <h2>C2　設備（トイレ・エレベーターなど）を直接表示</h2>
+<h3>公式サイトからの画面遷移の流れ</h3>
+<div class="fd" data-fd="c2"></div>
+<h3>実際に動かす</h3>
 <div data-flow="c2"></div>
 <p class="note">クリック後の画面は、<span class="szname"></span>の画面案です。左は空港の本番マップ上で、画面だけを一時的に変えて撮影しました（例：2Fのトイレ、スポットID 59）。右は最新版デモの画面に、強調の丸とカードを重ねて作りました（例：多機能トイレ。デモにトイレのスポットはありません）</p>
 <h3>今の標準の動き</h3>
@@ -181,6 +235,9 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <section class="cus" id="d">
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">空港の本番では未実装</span></div>
 <h2>D　最新版の画面にアップデートする</h2>
+<h3>公式サイトからの画面遷移の流れ</h3>
+<div class="fd" data-fd="d"></div>
+<h3>実際に動かす</h3>
 <p class="note">納品済みのマップを、今のMapPenguinの画面に更新する案です。枠の中はWWSの最新版デモ（商業施設のサンプル）で、実際に操作できます。空港の地図ではありません。</p>
 <div data-flow="d"></div>
 <h3>現行版との違い</h3>
@@ -212,14 +269,63 @@ const u=(id,l)=>BASE+(l||'')+'?s='+id;
 const SIZES={pc:{a:[1200,815],b:[1200,760],m:[1134,600]},sp:{a:[375,812],b:[375,667],m:[341,480]}};
 // リンク元ページのリンクの位置（左・上・幅・高さ px。ページの左上から）。キーはスポットID、toilet はトイレのページ
 const HOT={"7":{"sp":[137,1857,109,13],"pc":[242,2595,128,15]},"8":{"sp":[127,2390,109,13],"pc":[199,2935,128,15]},"9":{"sp":[127,1816,109,13],"pc":[220,2265,128,15]},"12":{"sp":[146,1954,109,13],"pc":[255,2499,128,15]},"13":{"sp":[153,2418,109,13],"pc":[264,2821,128,15]},"14":{"sp":[127,1679,109,13],"pc":[222,2197,128,15]},"15":{"sp":[127,1750,109,13],"pc":[201,2284,128,15]},"16":{"sp":[127,1817,109,13],"pc":[206,2306,128,15]},"17":{"sp":[127,1681,109,13],"pc":[217,2247,128,15]},"18":{"sp":[153,1629,109,13],"pc":[264,2220,128,15]},"19":{"pc":[243,2266,128,15],"sp":[138,1640,109,13]},"20":{"sp":[127,4025,109,13],"pc":[220,4527,128,15]},"21":{"sp":[127,1697,109,13],"pc":[221,2253,128,15]},"22":{"sp":[143,1560,109,13],"pc":[251,2198,128,15]},"23":{"pc":[281,2143,128,15],"sp":[165,1426,109,13]},"24":{"pc":[279,2216,128,15],"sp":[163,1678,109,13]},"25":{"sp":[127,1586,109,13],"pc":[199,2162,128,15]},"26":{"sp":[127,5834,109,13],"pc":[217,6130,128,15]},"27":{"pc":[230,2156,128,15],"sp":[128,1462,109,13]},"28":{"sp":[138,1682,109,13],"pc":[244,2270,128,15]},"29":{"sp":[135,1702,109,13],"pc":[240,2277,128,15]},"30":{"sp":[135,1698,109,13],"pc":[240,2277,128,15]},"47":{"pc":[547,1105,130,48],"sp":[263,1080,80,31]},"50":{"pc":[547,922,130,48],"sp":[263,910,80,31]},"toilet":{"pc":[547,641,130,48],"sp":[263,635,80,31]}};
-// リンクで開くパターンの枠（リンク元のページ → クリック → 別タブの画面）を作る
 const CUR='現行版',NEW='最新版';
 const DEMO_NOTE='WWSデモ：商業施設のサンプル。空港の地図ではありません';
+// 画面遷移の流れ図。[画像, 番号, 説明, 枠の種類（s＝公式サイト、m＝デジタルマップ）, 押す所, 次の画面への操作]
+// 押す所は、画面に対する割合 [左, 上, 幅, 高さ]。PC と SP で別に持つ
+const px=(w,h,...r)=>[r[0]/w,r[1]/h,r[2]/w,r[3]/h];
+const P={
+  s1:{pc:[.1575,.55,.1233,.043],sp:[.312,.55,.344,.041]},
+  s3:{pc:[.4475,.55,.125,.083],sp:[.675,.55,.267,.063]},
+  m1:{pc:px(1200,815,442,34,36,36),sp:px(375,812,335,32,40,40)},
+  n1:{pc:px(1200,815,425,10,36,36),sp:px(375,812,328,336,36,36)},
+  be1:{pc:px(1200,760,475,230,36,36),sp:px(375,667,319,128,38,38)},
+  bn1:{pc:px(1200,760,458,214,36,36),sp:px(375,667,311,311,36,36)},
+  c1:{pc:[.6,.742,.105,.052],sp:px(375,812,268,664,90,44)},
+  c1n:{pc:px(1200,815,456,694,388,97),sp:px(375,812,8,628,358,120)}
+};
+const EMB={pc:[.027,.267,.946,.733],sp:[.043,.161,.914,.722]};
+const S1=['flow/#-s1.jpg','S1','公式サイトの店舗ページ。MAP欄の「フロアマップ（1F）」を押す','s','s1','クリック'];
+const S3=['flow/#-s3.jpg','S3','公式サイトのトイレのページ。2Fの「MAP」を押す','s','s3','クリック'];
+const TAB='↩ タブを閉じて、元のページへ戻る';
+const N1=['flow/#-n1.jpg','D','開いた直後。<span class="ok">✓ 地図と詳細が両方見える</span>','m','n1','× で閉じる'];
+const N2=['flow/#-n2.jpg','D','閉じた後。<span class="ng">✕ 強調が消え、全体の地図に戻る</span>','m'];
+const N3=['flow/#-n3.jpg','D','<span class="ok">✓ 強調したまま、地図と小さなカードになる</span>','m'];
+const M1=['flow/#-m1.jpg','M1','デジタルマップ（?s=8）。店舗詳細が開いた状態<br><span class="spo ng">✕ 詳細が画面を覆い、地図が見えない</span><span class="pco ok">✓ 詳細と店舗の位置が見える</span>','m','m1','× で閉じる'];
+const FD={
+  now:[['店舗ページから',[S1,['flow/#-s2.jpg','S2','フロアマップの画像ページ<br><span class="ng">✕ 店舗の位置は自分で探す</span>','s']],'↩ ブラウザの「戻る」で、元のページへ戻る'],
+    ['設備のページから',[S3,['flow/#-s4.jpg','S4','同じページの上に、画像が開く<br><span class="ng">✕ どのトイレかは自分で探す</span>','s']],'↩ 画像の × で、元のページへ戻る']],
+  a:[[CUR,[S1,M1,['flow/#-m2.jpg','M2','閉じた後<br><span class="ng">✕ 強調が消え、全体の地図に戻る</span>','m']],TAB],[NEW,[S1,N1,N2],TAB]],
+  b:[[CUR,[[...S1.slice(0,2),'公式サイトの店舗ページ','s','','下へ<br>スクロール'],['flow/#-be1.jpg','B','同じページの中にマップが出る。店舗詳細が開いた状態<br><span class="spo ng">✕ 詳細が枠を覆い、地図が見えない</span>','s','be1','× で閉じる'],['flow/#-be2.jpg','B','閉じた後<br><span class="ng">✕ 強調が消え、全体の地図に戻る</span>','s']]],
+    [NEW,[[...S1.slice(0,2),'公式サイトの店舗ページ','s','','下へ<br>スクロール'],['flow/#-bn1.jpg','B','同じページの中にマップが出る<br><span class="ok">✓ 地図と詳細が両方見える</span>','s','bn1','× で閉じる'],['flow/#-bn2.jpg','B','閉じた後<br><span class="ng">✕ 強調が消え、全体の地図に戻る</span>','s']]]],
+  c1:[[CUR+'をカスタマイズした場合',[S1,['#-c1.jpg','C1','<span class="ok">✓ 地図が先に開き、店舗を強調</span>','m','c1','「詳細を見る」'],['flow/#-m1.jpg','C1','店舗詳細が開く','m','m1','× で閉じる'],['#-c1.jpg','C1','<span class="ok">✓ 強調したままの地図に戻る</span>','m']],TAB],
+    [NEW+'をカスタマイズした場合',[S1,['#-c1n.jpg','C1','<span class="ok">✓ 地図が先に開き、対象を強調</span>','m','c1n','カードを開く'],['flow/#-n1.jpg','C1','詳細が開く','m','n1','× で閉じる'],['#-c1n.jpg','C1','<span class="ok">✓ 強調したままの地図に戻る</span>','m']],TAB]],
+  c2:[[CUR+'をカスタマイズした場合',[S3,['#-c2.jpg','C2','<span class="ok">✓ 2Fのトイレの位置を直接表示</span>','m']],TAB],[NEW+'をカスタマイズした場合',[S3,['#-c2n.jpg','C2','<span class="ok">✓ 設備の位置を直接表示</span>','m']],TAB]],
+  d:[[NEW+'（× で閉じる場合）',[S1,N1,N2],TAB],[NEW+'（スマホで、詳細を下へ引き下げる場合）',[S1,[...N1.slice(0,4),'','下へ<br>引き下げる'],N3],TAB,'sp']]
+};
+function drawFlows(){
+  const v=size.value,box=(r,c)=>r?'<i'+(c?' class="e"':'')+' style="left:'+r[0]*100+'%;top:'+r[1]*100+'%;width:'+r[2]*100+'%;height:'+r[3]*100+'%"></i>':'';
+  document.querySelectorAll('[data-fd]').forEach(e=>{
+    const k=e.dataset.fd,rows=FD[k].filter(x=>!x[3]||x[3]===v);
+    e.innerHTML='<div class="fdkey"><span><b class="s">青の枠</b> 公式サイト</span>'+(k==='now'?'':'<span><b class="m">緑青の枠</b> デジタルマップ</span>')+'<span><b class="h">黄色の枠</b> 押す所</span>'+(k==='b'?'<span><b class="e">網かけ</b> 埋め込みエリア</span>':'')+'</div>'
+      +rows.map(([t,st,back])=>head(t,t.startsWith(NEW)?(k[0]==='c'?'画面案。':'')+DEMO_NOTE:k==='now'?'':k[0]==='c'?'空港の地図での画面案。今の動きではありません':'空港の本番マップ')
+        +'<div class="lane '+v+'">'+st.map(([img,no,txt,kind,hot,act],i)=>'<figure class="st"><div class="scrn '+kind+'"><div><img src="'+img.replace('#',v)+'" alt="'+no+'の画面" loading="lazy">'
+          +(k==='b'&&i?box(EMB[v],1):'')+box(hot&&P[hot][v])+'</div></div><figcaption class="'+kind+'"><b>'+no+'</b>'+txt+'</figcaption></figure>'
+          +(act?'<div class="go"><span class="r">→</span><span class="d">↓</span>'+(v==='sp'&&act==='クリック'?'タップ':act)+'</div>':'')).join('')+'</div>'
+        +(back?'<p class="back ln"><span>'+back+'</span></p>':'<p class="back">ページは移動しないので、戻る操作はありません</p>')).join('')
+      +'<p class="note">画面は2026年12月22日の例です（'+(k==='c2'?'2Fのトイレ':k==='now'?'牛タンレストラン 陣中、2Fのトイレ':'牛タンレストラン 陣中')+'）。「店舗を選ぶ」を変えても、この図は変わりません。</p>';
+  });
+}
+// 戻る線の右端を、最後の画面の中央に合わせる
+function fitBack(){
+  document.querySelectorAll('.back.ln').forEach(b=>{const l=b.previousElementSibling,a=l.lastElementChild;b.style.width=innerWidth>899?(a.offsetLeft-l.offsetLeft+a.offsetWidth/2-60)+'px':''});
+}
+// リンクで開くパターンの枠（リンク元のページ → クリック → 別タブの画面）を作る
 // cols：横に並べる枠。res は、クリック後に出すもの（map＝空港の本番マップ、demo＝最新版デモ、ほかは画像の名前）
 const FLOW={
   a:{page:'店舗ページ',msg:'別タブでマップが開いた状態です。実際に操作できます。',cols:[[CUR,'空港の本番マップ（標準実装）','map'],[NEW,DEMO_NOTE,'demo']]},
-  c1:{page:'店舗ページ',shop:'8',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。',cols:[[CUR+'の画面で実装','空港の地図での画面案','c1'],[NEW+'の画面で実装','最新版デモに重ねた画面案。'+DEMO_NOTE.slice(6),'c1n']]},
-  c2:{page:'トイレのページ',shop:'toilet',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。',cols:[[CUR+'の画面で実装','空港の地図での画面案','c2'],[NEW+'の画面で実装','最新版デモに重ねた画面案。'+DEMO_NOTE.slice(6),'c2n']]},
+  c1:{page:'店舗ページ',shop:'8',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。',cols:[[CUR+'をカスタマイズした場合','空港の地図での画面案。今の動きではありません','c1'],[NEW+'をカスタマイズした場合','最新版デモに重ねた画面案。'+DEMO_NOTE.slice(6),'c1n']]},
+  c2:{page:'トイレのページ',shop:'toilet',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。',cols:[[CUR+'をカスタマイズした場合','空港の地図での画面案。今の動きではありません','c2'],[NEW+'をカスタマイズした場合','最新版デモに重ねた画面案。'+DEMO_NOTE.slice(6),'c2n']]},
   d:{page:'店舗ページ',msg:'別タブで最新版のマップが開いた状態です。スポットを押したり、詳細を引き下げたりできます。',cols:[[NEW,DEMO_NOTE,'demo']]}
 };
 const ALT={c1:'地図に陣中の位置が丸で強調され、下に店名と詳細を見るボタンの小さなカードがある',c2:'2Fのトイレの位置が丸で強調され、下にトイレのカードがある',c1n:'最新版デモの地図で対象が丸で強調され、下に名前、ルート、シェアの小さなカードがある',c2n:'最新版デモの地図で多機能トイレの位置が丸で強調され、下に設備名のカードがある'};
@@ -255,7 +361,8 @@ Object.entries(FLOW).forEach(([k,o])=>{
     page.insertAdjacentHTML('beforeend','<button type="button" class="hot" aria-label="'+(k==='c2'?'2FのMAP':'フロアマップ')+'を開く"></button>');
     col.querySelector('.scr').prepend(page); root.querySelector('.pair').append(col);
     const [t1,t2]=col.querySelectorAll('.tabs>div');
-    page.querySelector('.hot').addEventListener('click',()=>o.show(true));
+    // リンクを押したときは、毎回開き直す（前に × で詳細を閉じた状態を残さない）
+    page.querySelector('.hot').addEventListener('click',()=>{MAPS.forEach(f=>{if(root.contains(f))delete f.dataset.key});o.show(true)});
     t1.firstChild.addEventListener('click',()=>o.show(false));
     t2.firstChild.addEventListener('click',()=>o.show(true));
     t2.lastChild.addEventListener('click',()=>{o.show(false);o.cols.forEach(c=>c.t2.hidden=true)});
@@ -276,6 +383,7 @@ Object.entries(FLOW).forEach(([k,o])=>{
 const shown=e=>e.getClientRects().length>0;
 const MAPS=[...document.querySelectorAll('iframe[data-map]')];
 function fit(){
+  fitBack();
   const S=SIZES[size.value];
   document.querySelectorAll('.site').forEach(e=>e.classList.toggle('sp',size.value==='sp'));
   FR.forEach(([k,box,f,cap])=>{
@@ -314,8 +422,10 @@ function toMap(){
 }
 function updSize(){
   const v=size.value;
+  document.body.classList.toggle('szsp',v==='sp');
   document.querySelectorAll('.site [data-s]').forEach(i=>i.src='site-'+v+'-'+i.dataset.s+'.jpg');
   document.querySelectorAll('[data-c]').forEach(i=>i.src=v+'-'+i.dataset.c+'.jpg');
+  drawFlows();
   document.querySelectorAll('.szname').forEach(e=>e.textContent=v==='pc'?'PC':'スマホ');
   fit();
 }
