@@ -13,7 +13,7 @@ body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","N
 header{background:#1d2939;color:#fff;padding:14px 16px}
 header h1{font-size:18px;margin:0}
 header p{font-size:12px;margin:4px 0 0;opacity:.85}
-main{max-width:1000px;margin:0 auto;padding:16px}
+main{max-width:1400px;margin:0 auto;padding:16px}
 .ctl{display:grid;grid-template-columns:1.4fr 1.4fr 1fr 1fr;gap:10px;background:#fff;border:1px solid #E4E7EC;border-radius:10px;padding:12px;position:sticky;top:0;z-index:5}
 label{font-size:12px;font-weight:700;display:block;margin-bottom:2px;color:#475467}
 select{width:100%;font-size:16px;padding:8px;border:1px solid #D0D5DD;border-radius:8px;background:#fff}
@@ -54,6 +54,12 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 [hidden]{display:none!important}
 .fr iframe{border:0;display:block;transform-origin:0 0}
 @media(max-width:767px){.ctl{grid-template-columns:1fr 1fr}main section{scroll-margin-top:170px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.pair.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:899px){.pair{grid-template-columns:minmax(0,1fr)}}
+.colh{font-size:14px;font-weight:700;margin:8px 0 6px;padding:6px 10px;border-left:5px solid #1F3A5F;background:#F2F4F7}
+.colh.new{border-color:#C2410C;background:#FFF4ED}
+.colh small{display:block;font-weight:400;color:#475467}
 .tabs{display:flex;gap:4px;align-items:flex-end;background:#D0D5DD;padding:6px 6px 0;box-sizing:border-box;max-width:100%}
 .tabs div{display:flex;background:#EAECF0;border-radius:8px 8px 0 0;min-width:0}
 .tabs div.on{background:#fff}
@@ -70,10 +76,10 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 .note{font-size:12px;color:#667085}
 .warn{font-size:13px;background:#FEF3F2;border:1px solid #FDA29B;color:#B42318;border-radius:8px;padding:8px 10px}
 </style></head><body>
-<header><h1>MapPenguin 表示パターン確認</h1><p>WWS社内・シルフィード様確認用。公式サイトのページではありません。地図は本番のデジタルマップです（標準のパターンは実際に動きます）。</p></header>
+<header><h1>MapPenguin 表示パターン確認</h1><p>WWS社内・シルフィード様確認用。公式サイトのページではありません。「現行版」は空港の本番マップ、「最新版」はWWSのデモ（商業施設のサンプル）です。</p></header>
 <main>
 <div class="ctl">
-<div><label for="pat">パターン</label><select id="pat"><option value="">すべて</option><option value="a">A 全画面で開く</option><option value="b">B ページ内に埋め込む</option><option value="c1">C1 地図を先に見せる・強調を続ける</option><option value="c2">C2 設備を直接表示</option></select></div>
+<div><label for="pat">パターン</label><select id="pat"><option value="">すべて</option><option value="a">A 全画面で開く</option><option value="b">B ページ内に埋め込む</option><option value="c1">C1 地図を先に見せる・強調を続ける</option><option value="c2">C2 設備を直接表示</option><option value="d">D 最新版の画面にアップデートする</option></select></div>
 <div><label for="shop">店舗を選ぶ</label><select id="shop"><option value="7">デイリーヤマザキ</option><option value="8" selected>牛タンレストラン 陣中</option><option value="9">みちのくラウンジ by PRONTO</option><option value="12">だし廊－GoLD－</option><option value="13">SKY SHOP BOOMERANG</option><option value="14">ANA FESTA</option><option value="15">牡蠣と海鮮丼 ふぃっしゃーまん亭</option><option value="16">フラットホワイトコーヒーファクトリー 仙台空港店</option><option value="17">喜久水庵 仙台空港店</option><option value="18">ずんだ茶寮</option><option value="19">M.M.C ORGANIC CAFE 国際線店</option><option value="20">総合売店 萩</option><option value="21">地酒や 華の蔵 空港店</option><option value="22">NISHIKIYA KITCHEN</option><option value="23">ヨネキ十字堂</option><option value="24">えふと 仙台空港</option><option value="25">陣中 仙台空港店</option><option value="26">デューティーフリーショップ 免税売店 VEGA</option><option value="27">Airport Restaurant TREGION GALLEY</option><option value="28">M.M.C ORGANIC CAFÉ</option><option value="29">寿松庵 空港店</option><option value="30">そば処 丸松</option><option value="47">ATM</option><option value="50">展望デッキ「スマイルテラス」</option></select></div>
 <div><label for="lang">マップの言語</label><select id="lang"><option value="">日本語</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ko">한국어</option></select></div>
 <div><label for="size">表示サイズ</label><select id="size"><option value="pc">PC</option><option value="sp">スマホ（SP）</option></select></div>
@@ -85,7 +91,9 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <tr><td><a href="#b">B ページ内に埋め込む</a></td><td><span class="c embc">▣ 埋め込み型</span> iframe</td><td><span class="c std">標準実装</span></td></tr>
 <tr><td><a href="#c1">C1 地図を先に見せる・強調を続ける</a></td><td><span class="c link">↗ リンク型</span>（埋め込みにも使える）</td><td><span class="c cus">カスタマイズ実装</span></td></tr>
 <tr><td><a href="#c2">C2 設備（トイレなど）を直接表示</a></td><td><span class="c link">↗ リンク型</span>（埋め込みにも使える）</td><td><span class="c cus">カスタマイズ実装</span></td></tr>
+<tr><td><a href="#d">D 最新版の画面にアップデートする</a></td><td><span class="c link">↗ リンク型</span>（埋め込みにも使える）</td><td><span class="c cus">カスタマイズ実装</span></td></tr>
 </table>
+<p class="note">最新版の画面は、空港の本番マップにはまだ入っていません。そのため、A〜C2では、現行版の横にWWSの最新版デモを並べています。デモが読み込み中のまま進まないときは、ページを再読み込みしてください。</p>
 
 <section class="std" id="a">
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c std">標準実装</span></div>
@@ -93,7 +101,7 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <a id="aBtn" class="btn" href="#" target="_blank" rel="noopener">フロアマップで場所を見る ↗</a>
 <p class="note">このボタンは、実際に別タブで開きます（お使いの端末の画面サイズ）。リンク元のページから開く流れは、下の枠で体験できます。</p>
 <div data-flow="a"></div>
-<h3>画面の流れ</h3>
+<h3>画面の流れ（現行版）</h3>
 <ol class="flow">
 <li>公式サイトの店舗ページの MAP欄のリンクを押す</li>
 <li>別タブで、マップが全画面で開く（対象店舗の階に切り替わり、詳細を表示）<br><span class="ng">✕ スマホは詳細が画面全体を覆い、地図が見えない</span></li>
@@ -112,20 +120,23 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <section class="emb" id="b">
 <div class="chips"><span class="c embc">▣ 埋め込み型</span><span class="c std">標準実装</span></div>
 <h2>B　店舗ページ内に埋め込む（iframe）</h2>
-<p class="note">公式サイトの店舗ページに地図を埋め込んだ状態の再現です。枠の中を上下にスクロールすると、ページ全体を見られます。地図は本番のもので、実際に操作できます。</p>
-<div class="mock" id="bMock">再現モック（WWS作成）。仙台空港の公式サイトではありません</div>
+<p class="note">公式サイトの店舗ページに地図を埋め込んだ状態の再現です。枠の中を上下にスクロールすると、ページ全体を見られます。左は空港の本番マップ、右は同じ場所に最新版デモを埋め込んだ場合です。どちらも実際に操作できます。</p>
+<div class="pair"><div class="col">
+<p class="colh">現行版<small>空港の本番マップ（標準実装）</small></p>
+<div class="mock">再現モック（WWS作成）。仙台空港の公式サイトではありません</div>
 <div class="fr" id="bFr"><div class="site" id="site" tabindex="0" aria-label="店舗ページの再現">
 <div class="hd"><img data-s="head" src="site-pc-head.jpg" alt="公式サイトのヘッダー"></div>
 <img data-p="top" alt="店舗ページの本文">
 <div class="in">
 <div class="mt">フロアマップ</div>
-<div class="mapbox"><iframe id="bMap" title="仙台国際空港 フロアマップ" allow="geolocation"></iframe></div>
+<div class="mapbox"><iframe data-map="map" data-size="m" title="仙台国際空港 フロアマップ" allow="geolocation"></iframe></div>
 </div>
 <img data-p="bottom" alt="店舗情報、フッター">
 </div></div>
-<p class="note" id="bSize"></p>
+<p class="note"></p>
+</div></div>
 <p class="note">ページの部分は公式サイトの画面の画像です（2026年12月22日撮影）。「店舗を選ぶ」で、その店舗の実際のページに変わります。「ATM」は、マップに登録されているリンク先が「外貨両替」のページのため、そのページを表示します。言語の切替は地図だけに効きます（ページは日本語のみ）。メニューなどのリンクは動きません。</p>
-<h3>画面の流れ</h3>
+<h3>画面の流れ（現行版）</h3>
 <ol class="flow">
 <li>店舗ページを開くと、ページ内の枠にマップが出る（対象店舗の詳細を表示）<br><span class="ng">✕ スマホは詳細が枠全体を覆い、地図が見えない</span></li>
 <li>枠の中の詳細の <b>×</b> を押すと、枠の中に地図が出る<br><span class="ng">✕ マップのメニュー・カテゴリー・ボタンが狭い枠に重なる／強調が消える</span></li>
@@ -140,7 +151,7 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">本番では未実装</span></div>
 <h2>C1　地図を先に見せ、対象店舗の強調を続ける</h2>
 <div data-flow="c1"></div>
-<p class="note">クリック後の画面は、<span class="szname"></span>の画面案です（本番マップ上で、画面だけを一時的に変えて撮影）。例：牛タンレストラン 陣中（ほかの店舗を選んでも変わりません）</p>
+<p class="note">クリック後の画面は、<span class="szname"></span>の画面案です。左は空港の本番マップ上で、画面だけを一時的に変えて撮影しました（例：牛タンレストラン 陣中。ほかの店舗を選んでも変わりません）。右は最新版デモの画面に、強調の丸とカードを重ねて作りました（例：総合案内所）</p>
 <h3>画面の流れ（カスタマイズ後）</h3>
 <ol class="flow">
 <li>リンクを押すと、別タブで <b>地図が先に</b> 開き、対象店舗を丸で強調。下に小さなカード</li>
@@ -158,7 +169,7 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">本番では未実装</span></div>
 <h2>C2　設備（トイレ・エレベーターなど）を直接表示</h2>
 <div data-flow="c2"></div>
-<p class="note">クリック後の画面は、<span class="szname"></span>の画面案です（本番マップ上で、画面だけを一時的に変えて撮影）。例：2Fのトイレ（スポットID 59）</p>
+<p class="note">クリック後の画面は、<span class="szname"></span>の画面案です。左は空港の本番マップ上で、画面だけを一時的に変えて撮影しました（例：2Fのトイレ、スポットID 59）。右は最新版デモの画面に、強調の丸とカードを重ねて作りました（例：多機能トイレ。デモにトイレのスポットはありません）</p>
 <h3>今の標準の動き</h3>
 <p class="ng">✕ 設備のカテゴリーは ?s= で開けず、マップの初期表示のままになります。</p>
 <a class="btn gray" href="https://sendai-airport.smartmap-pro.com/maps/574bp3oN/parcels/1/?s=59" target="_blank" rel="noopener">比較用：今の標準で ?s=59 を開く ↗</a>
@@ -167,11 +178,31 @@ ul.mer{margin:4px 0;padding-left:1.2em;font-size:14px}
 <p class="note">URLは標準と同じ形のまま、マップ側を改修して設備でも開けるようにします。サービスページの階ごとの「MAP」ボタンのリンク先に使います。</p>
 </section>
 
+<section class="cus" id="d">
+<div class="chips"><span class="c link">↗ リンク型</span><span class="c cus">カスタマイズ実装</span><span class="c no">空港の本番では未実装</span></div>
+<h2>D　最新版の画面にアップデートする</h2>
+<p class="note">納品済みのマップを、今のMapPenguinの画面に更新する案です。枠の中はWWSの最新版デモ（商業施設のサンプル）で、実際に操作できます。空港の地図ではありません。</p>
+<div data-flow="d"></div>
+<h3>現行版との違い</h3>
+<table class="ov">
+<tr><th>場面</th><th>現行版（空港の本番マップ）</th><th>最新版（デモで確認）</th></tr>
+<tr><td>スマホ：開いた直後</td><td><span class="ng">✕ 詳細が画面を覆い、地図が見えない</span></td><td><span class="ok">✓ 上に地図、下に詳細が出て、両方見える</span></td></tr>
+<tr><td>スマホ：地図を広く見る</td><td>詳細を × で閉じる</td><td><span class="ok">✓ 詳細を下へ引き下げると、地図と小さなカードになる</span></td></tr>
+<tr><td>詳細を × で閉じた後</td><td><span class="ng">✕ 強調が消える</span></td><td><span class="ng">✕ 強調が消える（続けたい場合は C1 も必要）</span></td></tr>
+<tr><td>メニュー</td><td>ホーム、カテゴリーなど</td><td><span class="ok">✓ 検索・経路案内・モデルルート・ギャラリー・お気に入り</span>（空港で使う範囲は要相談）</td></tr>
+</table>
+<h3>リンクURL</h3>
+<pre>https://demo2.smartmap-pro.com/maps/QX4AqL4n/parcels/231/ja?s=12626</pre>
+<p class="note">デモのURLです。最新版も ?s=スポットID で対象を指定して開けます。空港のマップを更新したときのURLとスポットIDが今と同じかは、確認が必要です。</p>
+</section>
+
 <p class="note" id="info"></p>
 </main>
 <script>
 {
 const BASE='https://sendai-airport.smartmap-pro.com/maps/574bp3oN/parcels/1/';
+// 最新版のデモ（商業施設のサンプル）
+const DEMO='https://demo2.smartmap-pro.com/maps/QX4AqL4n/parcels/231/';
 const $=id=>document.getElementById(id);
 const sel=$('shop'),lang=$('lang'),size=$('size'),pat=$('pat');
 size.value=innerWidth<768?'sp':'pc';
@@ -182,83 +213,104 @@ const SIZES={pc:{a:[1200,815],b:[1200,760],m:[1134,600]},sp:{a:[375,812],b:[375,
 // リンク元ページのリンクの位置（左・上・幅・高さ px。ページの左上から）。キーはスポットID、toilet はトイレのページ
 const HOT={"7":{"sp":[137,1857,109,13],"pc":[242,2595,128,15]},"8":{"sp":[127,2390,109,13],"pc":[199,2935,128,15]},"9":{"sp":[127,1816,109,13],"pc":[220,2265,128,15]},"12":{"sp":[146,1954,109,13],"pc":[255,2499,128,15]},"13":{"sp":[153,2418,109,13],"pc":[264,2821,128,15]},"14":{"sp":[127,1679,109,13],"pc":[222,2197,128,15]},"15":{"sp":[127,1750,109,13],"pc":[201,2284,128,15]},"16":{"sp":[127,1817,109,13],"pc":[206,2306,128,15]},"17":{"sp":[127,1681,109,13],"pc":[217,2247,128,15]},"18":{"sp":[153,1629,109,13],"pc":[264,2220,128,15]},"19":{"pc":[243,2266,128,15],"sp":[138,1640,109,13]},"20":{"sp":[127,4025,109,13],"pc":[220,4527,128,15]},"21":{"sp":[127,1697,109,13],"pc":[221,2253,128,15]},"22":{"sp":[143,1560,109,13],"pc":[251,2198,128,15]},"23":{"pc":[281,2143,128,15],"sp":[165,1426,109,13]},"24":{"pc":[279,2216,128,15],"sp":[163,1678,109,13]},"25":{"sp":[127,1586,109,13],"pc":[199,2162,128,15]},"26":{"sp":[127,5834,109,13],"pc":[217,6130,128,15]},"27":{"pc":[230,2156,128,15],"sp":[128,1462,109,13]},"28":{"sp":[138,1682,109,13],"pc":[244,2270,128,15]},"29":{"sp":[135,1702,109,13],"pc":[240,2277,128,15]},"30":{"sp":[135,1698,109,13],"pc":[240,2277,128,15]},"47":{"pc":[547,1105,130,48],"sp":[263,1080,80,31]},"50":{"pc":[547,922,130,48],"sp":[263,910,80,31]},"toilet":{"pc":[547,641,130,48],"sp":[263,635,80,31]}};
 // リンクで開くパターンの枠（リンク元のページ → クリック → 別タブの画面）を作る
+const CUR='現行版',NEW='最新版';
+const DEMO_NOTE='WWSデモ：商業施設のサンプル。空港の地図ではありません';
+// cols：横に並べる枠。res は、クリック後に出すもの（map＝空港の本番マップ、demo＝最新版デモ、ほかは画像の名前）
 const FLOW={
-  a:{page:'店舗ページ',msg:'別タブでマップが開いた状態です。本番の地図で、実際に操作できます。'},
-  c1:{page:'店舗ページ',shop:'8',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。'},
-  c2:{page:'トイレのページ',shop:'toilet',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。'}
+  a:{page:'店舗ページ',msg:'別タブでマップが開いた状態です。実際に操作できます。',cols:[[CUR,'空港の本番マップ（標準実装）','map'],[NEW,DEMO_NOTE,'demo']]},
+  c1:{page:'店舗ページ',shop:'8',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。',cols:[[CUR+'の画面で実装','空港の地図での画面案','c1'],[NEW+'の画面で実装','最新版デモに重ねた画面案。'+DEMO_NOTE.slice(6),'c1n']]},
+  c2:{page:'トイレのページ',shop:'toilet',msg:'別タブでカスタマイズ後のマップが開いた状態です（画面案の画像）。',cols:[[CUR+'の画面で実装','空港の地図での画面案','c2'],[NEW+'の画面で実装','最新版デモに重ねた画面案。'+DEMO_NOTE.slice(6),'c2n']]},
+  d:{page:'店舗ページ',msg:'別タブで最新版のマップが開いた状態です。スポットを押したり、詳細を引き下げたりできます。',cols:[[NEW,DEMO_NOTE,'demo']]}
 };
+const ALT={c1:'地図に陣中の位置が丸で強調され、下に店名と詳細を見るボタンの小さなカードがある',c2:'2Fのトイレの位置が丸で強調され、下にトイレのカードがある',c1n:'最新版デモの地図で対象が丸で強調され、下に名前、ルート、シェアの小さなカードがある',c2n:'最新版デモの地図で多機能トイレの位置が丸で強調され、下に設備名のカードがある'};
+const MOCK='再現モック（WWS作成）。仙台空港の公式サイトではありません';
+const head=(t,n)=>'<p class="colh'+(t.startsWith(NEW)?' new':'')+'">'+t+'<small>'+n+'</small></p>';
+const frame=(kind,size,title)=>'<iframe data-map="'+kind+'" data-size="'+size+'" title="'+title+'" allow="geolocation"></iframe>';
+const FR=[]; // [パターン, 枠, 縮小する中身, 説明]
+// B：同じ店舗ページに、最新版デモを埋め込んだ枠を横に作る
+{
+  const c1=document.querySelector('#b .col'),c2=c1.cloneNode(true),st=c2.querySelector('.site');
+  st.removeAttribute('id'); c2.querySelector('.fr').removeAttribute('id');
+  c2.querySelector('.colh').outerHTML=head(NEW,DEMO_NOTE+'（カスタマイズ実装）');
+  c2.querySelector('.mapbox').innerHTML=frame('demo','m','MapPenguin 最新版デモ');
+  c1.after(c2);
+  [c1,c2].forEach(c=>FR.push(['b',c.querySelector('.fr'),c.querySelector('.site'),c.lastElementChild]));
+}
 Object.entries(FLOW).forEach(([k,o])=>{
   const root=document.querySelector('[data-flow="'+k+'"]');
-  root.innerHTML='<p class="hint"></p><div class="mock">再現モック（WWS作成）。仙台空港の公式サイトではありません</div>'
-    +'<div class="tabs"><div><button type="button">'+o.page+'</button></div><div hidden><button type="button">フロアマップ</button><button type="button" class="x" aria-label="フロアマップのタブを閉じる">×</button></div></div>'
-    +'<div class="fr" id="'+k+'Fr"><div class="scr"><div class="res" hidden>'
-    +(k==='a'?'<iframe id="aMap" title="全画面で開いたときの見え方" allow="geolocation"></iframe>':'<img data-c="'+k+'" alt="カスタマイズ後の画面案。'+(k==='c1'?'地図に陣中の位置が丸で強調され、下に店名と詳細を見るボタンの小さなカードがある':'2Fのトイレの位置が丸で強調され、下にトイレのカードがある')+'">')
-    +'</div></div></div><p class="note"></p>';
-  const page=$('site').cloneNode(true); page.removeAttribute('id');
-  page.setAttribute('aria-label',o.page+'の再現');
-  page.querySelector('.in').remove();
-  if(k==='c1')page.querySelectorAll('[data-p]').forEach(e=>e.dataset.shop=o.shop);
-  if(k==='c2'){[...page.children].slice(1).forEach(e=>e.remove());page.insertAdjacentHTML('beforeend','<img data-s="toilet" alt="トイレ/多機能トイレのページ。階ごとにMAPボタンがある">')}
-  // リンクの位置に、クリックできる黄色の枠を重ねる
-  page.insertAdjacentHTML('beforeend','<button type="button" class="hot" aria-label="'+(k==='c2'?'2FのMAP':'フロアマップ')+'を開く"></button>');
-  root.querySelector('.scr').prepend(page);
-  const [t1,t2]=root.querySelectorAll('.tabs>div'),res=root.querySelector('.res');
-  o.root=root; o.pageEl=page;
+  root.innerHTML='<p class="hint"></p><div class="pair'+(o.cols.length<2?' one':'')+'"></div>';
+  o.cols=o.cols.map(([t,n,kind])=>{
+    const col=document.createElement('div'); col.className='col';
+    col.innerHTML=head(t,n)+'<div class="mock">'+MOCK+'</div>'
+      +'<div class="tabs"><div><button type="button">'+o.page+'</button></div><div hidden><button type="button">フロアマップ</button><button type="button" class="x" aria-label="フロアマップのタブを閉じる">×</button></div></div>'
+      +'<div class="fr"><div class="scr"><div class="res" hidden>'
+      +(ALT[kind]?'<img data-c="'+kind+'" alt="カスタマイズ後の画面案。'+ALT[kind]+'">':frame(kind,'a',kind==='map'?'空港の本番マップ':'MapPenguin 最新版デモ'))
+      +'</div></div></div><p class="note"></p>';
+    const page=$('site').cloneNode(true); page.removeAttribute('id');
+    page.setAttribute('aria-label',o.page+'の再現');
+    page.querySelector('.in').remove();
+    if(k==='c1')page.querySelectorAll('[data-p]').forEach(e=>e.dataset.shop=o.shop);
+    if(k==='c2'){[...page.children].slice(1).forEach(e=>e.remove());page.insertAdjacentHTML('beforeend','<img data-s="toilet" alt="トイレ/多機能トイレのページ。階ごとにMAPボタンがある">')}
+    // リンクの位置に、クリックできる黄色の枠を重ねる
+    page.insertAdjacentHTML('beforeend','<button type="button" class="hot" aria-label="'+(k==='c2'?'2FのMAP':'フロアマップ')+'を開く"></button>');
+    col.querySelector('.scr').prepend(page); root.querySelector('.pair').append(col);
+    const [t1,t2]=col.querySelectorAll('.tabs>div');
+    page.querySelector('.hot').addEventListener('click',()=>o.show(true));
+    t1.firstChild.addEventListener('click',()=>o.show(false));
+    t2.firstChild.addEventListener('click',()=>o.show(true));
+    t2.lastChild.addEventListener('click',()=>{o.show(false);o.cols.forEach(c=>c.t2.hidden=true)});
+    FR.push([k,col.querySelector('.fr'),col.querySelector('.scr'),col.lastElementChild]);
+    return {page,t1,t2,res:col.querySelector('.res'),fr:col.querySelector('.fr')};
+  });
+  // 並べた枠は、同時に切り替える
   o.show=on=>{
-    page.hidden=on; res.hidden=!on; if(on)t2.hidden=false;
-    t1.classList.toggle('on',!on); t2.classList.toggle('on',on);
-    $(k+'Fr').className='fr '+(on?'map':'page');
+    o.cols.forEach(c=>{
+      c.page.hidden=on; c.res.hidden=!on; if(on)c.t2.hidden=false;
+      c.t1.classList.toggle('on',!on); c.t2.classList.toggle('on',on);
+      c.fr.className='fr '+(on?'map':'page');
+    });
     root.querySelector('.hint').textContent=on?'② '+o.msg+'タブの × で元のページに戻ります。':'① 黄色の枠のリンクを押してください。別タブでマップが開きます。';
-    if(on){loadMaps();const m=res.querySelector('iframe');if(m)nudge(m)}else toLink(o);
+    if(on){loadMaps();MAPS.forEach(f=>{if(root.contains(f))nudge(f)})}else toLink(o);
   };
-  page.querySelector('.hot').addEventListener('click',()=>o.show(true));
-  t1.firstChild.addEventListener('click',()=>o.show(false));
-  t2.firstChild.addEventListener('click',()=>o.show(true));
-  t2.lastChild.addEventListener('click',()=>{o.show(false);t2.hidden=true});
 });
 const shown=e=>e.getClientRects().length>0;
-// パターン・枠・縮小する中身・地図・説明
-const FR=[...Object.keys(FLOW).map(k=>{const t=FLOW[k].root;return [k,$(k+'Fr'),t.querySelector('.scr'),k==='a'?$('aMap'):null,t.lastChild]}),['b',$('bFr'),$('site'),$('bMap'),$('bSize')]];
-const MAPS=[$('aMap'),$('bMap')];
+const MAPS=[...document.querySelectorAll('iframe[data-map]')];
 function fit(){
   const S=SIZES[size.value];
   document.querySelectorAll('.site').forEach(e=>e.classList.toggle('sp',size.value==='sp'));
-  FR.forEach(([k,box,f,,cap])=>{
+  FR.forEach(([k,box,f,cap])=>{
     if($(k).hidden)return;
-    const [w,h]=S[k==='b'?'b':'a'],z=Math.min(1,($(k).clientWidth-38)/w);
+    const [w,h]=S[k==='b'?'b':'a'],col=box.parentElement,z=Math.min(1,(col.clientWidth-6)/w);
     f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+z+')';
     box.style.width=w*z+'px';box.style.height=h*z+'px';
     cap.textContent='ページの画面 '+w+'×'+h+'px'+(z<1?'（'+Math.round(z*100)+'%に縮小して表示）':'')+(k==='b'?'／地図の枠 '+S.m.join('×')+'px':'');
-    $(k).querySelectorAll('.mock,.tabs').forEach(e=>e.style.width=box.offsetWidth+'px');
+    col.querySelectorAll('.mock,.tabs').forEach(e=>e.style.width=box.offsetWidth+'px');
   });
-  [[$('aMap'),S.a],[$('bMap'),S.m]].forEach(([m,[w,h]])=>{m.style.width=w+'px';m.style.height=h+'px'});
+  MAPS.forEach(m=>{const [w,h]=S[m.dataset.size];m.style.width=w+'px';m.style.height=h+'px'});
   Object.values(FLOW).forEach(o=>{
     const [x,y,w,h]=HOT[o.shop||sel.value][size.value],g=10;
-    o.pageEl.querySelector('.hot').style.cssText='left:'+(x-g)+'px;top:'+(y-g)+'px;width:'+(w+g*2)+'px;height:'+(h+g*2)+'px';
+    o.cols.forEach(c=>c.page.querySelector('.hot').style.cssText='left:'+(x-g)+'px;top:'+(y-g)+'px;width:'+(w+g*2)+'px;height:'+(h+g*2)+'px');
   });
 }
-const nudge=f=>{if(!shown(f))return;const w=SIZES[size.value][f.id==='aMap'?'a':'m'][0];f.style.width=(w-2)+'px';setTimeout(fit,80)};
+const nudge=f=>{if(!shown(f))return;const w=SIZES[size.value][f.dataset.size][0];f.style.width=(w-2)+'px';setTimeout(fit,80)};
 MAPS.forEach(f=>f.addEventListener('load',()=>[800,2500,6000].forEach(t=>setTimeout(()=>nudge(f),t))));
 // 隠れている地図は読み込まない（隠れたまま読み込むと、地図が小さく描かれるため）。表示したときに読み込む
 function loadMaps(){
-  const url=u(sel.value,lang.value),key=url+'|'+size.value;
+  const url={map:u(sel.value,lang.value),demo:DEMO+(lang.value||'ja')+'?s=12626'};
   MAPS.forEach(f=>{
+    const src=url[f.dataset.map],key=src+'|'+size.value;
     if(!shown(f)||f.dataset.key===key)return;
-    f.dataset.key=key; f.src=url+'&_r='+Date.now();
+    f.dataset.key=key; f.src=src+'&_r='+Date.now();
   });
 }
 const ready=t=>Promise.all([...t.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>new Promise(requestAnimationFrame));
 // リンク元のページを、リンクが見える位置までスクロールする
 function toLink(o){
-  const t=o.pageEl;
-  ready(t).then(()=>{
-    t.scrollTop=t.querySelector('.hot').offsetTop-t.clientHeight*.55;
-  });
+  o.cols.forEach(({page:t})=>ready(t).then(()=>{t.scrollTop=t.querySelector('.hot').offsetTop-t.clientHeight*.55}));
 }
 // 枠の中を、地図の見出しが見える位置までスクロールする
 function toMap(){
-  const t=$('site');
-  ready(t).then(()=>{t.scrollTop=t.querySelector('.mt').offsetTop-t.querySelector('.hd').offsetHeight-16});
+  document.querySelectorAll('#b .site').forEach(t=>ready(t).then(()=>{t.scrollTop=t.querySelector('.mt').offsetTop-t.querySelector('.hd').offsetHeight-16}));
 }
 function updSize(){
   const v=size.value;
